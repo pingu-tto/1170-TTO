@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1170 - 유적 쟁탈 파티</title>
+  <style>
+    :root {
+      --bg-dark: #070b14;
+      --bg-panel: #0f172a;
+      --bg-card: #1e293b;
+      --border-color: #334155;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --text-main: #f8fafc;
+      --text-sub: #94a3b8;
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background-color: var(--bg-dark); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column; }
+
+    /* 상단 네비게이션 */
+    header {
+      height: 64px;
+      background-color: var(--bg-panel);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-left { display: flex; align-items: center; gap: 12px; }
+    .menu-btn {
+      background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-main);
+      padding: 8px 14px; border-radius: 20px; cursor: pointer; font-weight: 600; font-size: 14px;
+    }
+    .logo { font-size: 20px; font-weight: 800; letter-spacing: 1px; color: #60a5fa; }
+    .header-right { display: flex; align-items: center; gap: 8px; }
+    .pill-btn {
+      background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-main);
+      padding: 8px 14px; border-radius: 20px; cursor: pointer; font-size: 13px; font-weight: 500;
+      transition: 0.2s;
+    }
+    .pill-btn:hover { background: #2d3b52; }
+    .pill-btn.primary { background: var(--primary); border-color: var(--primary); }
+    .pill-btn.primary:hover { background: var(--primary-hover); }
+
+    /* 레이아웃 & 사이드바 */
+    .layout { display: flex; flex: 1; position: relative; }
+    aside {
+      width: 240px;
+      background-color: var(--bg-panel);
+      border-right: 1px solid var(--border-color);
+      padding: 20px 14px;
+      transition: 0.3s;
+    }
+    aside.hidden { display: none; }
+    .sidebar-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 20px; padding: 0 6px; font-weight: 700; font-size: 15px;
+    }
+    .nav-item {
+      display: block; width: 100%; text-align: left; padding: 12px 16px;
+      background: #1e3a8a; color: white; border: none; border-radius: 12px;
+      font-weight: 600; font-size: 14px; cursor: pointer; margin-bottom: 8px;
+    }
+
+    /* 메인 콘텐츠 */
+    main { flex: 1; padding: 24px; max-width: 1100px; margin: 0 auto; width: 100%; }
+    .action-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 24px; flex-wrap: wrap; gap: 12px;
+    }
+    .page-title { font-size: 22px; font-weight: 700; }
+    .action-buttons { display: flex; gap: 8px; }
+
+    /* 파티 카드 그리드 */
+    .party-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; }
+    .empty-box {
+      grid-column: 1 / -1; background: var(--bg-panel); border: 1px solid var(--border-color);
+      border-radius: 14px; padding: 40px; text-align: center; color: var(--text-sub);
+    }
+    .party-card {
+      background: var(--bg-panel); border: 1px solid var(--border-color);
+      border-radius: 16px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .party-badge {
+      display: inline-block; background: rgba(37, 99, 235, 0.2); color: #60a5fa;
+      padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; margin-bottom: 10px;
+    }
+    .party-title { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+    .party-meta { font-size: 13px; color: var(--text-sub); margin-bottom: 14px; line-height: 1.5; }
+    .member-list {
+      background: var(--bg-dark); border-radius: 10px; padding: 10px 12px;
+      margin-bottom: 16px; font-size: 13px; min-height: 70px;
+    }
+    .member-tag {
+      display: inline-block; background: var(--bg-card); padding: 4px 8px;
+      border-radius: 6px; margin: 3px; font-size: 12px; border: 1px solid var(--border-color);
+    }
+    .card-footer { display: flex; gap: 8px; }
+    .btn-full {
+      flex: 1; padding: 10px; border-radius: 10px; border: none; font-weight: 600;
+      cursor: pointer; font-size: 14px; transition: 0.2s;
+    }
+    .btn-join { background: var(--primary); color: white; }
+    .btn-join:hover { background: var(--primary-hover); }
+    .btn-leave { background: #334155; color: white; }
+    .btn-del { background: rgba(239, 68, 68, 0.15); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.3); padding: 10px 14px; border-radius: 10px; cursor: pointer; }
+
+    /* 모달(팝업창) */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75);
+      align-items: center; justify-content: center; z-index: 200; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--bg-panel); border: 1px solid var(--border-color);
+      border-radius: 16px; width: 100%; max-width: 420px; padding: 24px;
+    }
+    .modal h3 { margin-bottom: 16px; font-size: 18px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 13px; color: var(--text-sub); margin-bottom: 6px; }
+    .form-group input, .form-group select {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-color);
+      background: var(--bg-dark); color: white; font-size: 14px;
+    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 바 -->
+  <header>
+    <div class="header-left">
+      <button class="menu-btn" onclick="toggleSidebar()">☰ 메뉴</button>
+      <div class="logo">1170</div>
+    </div>
+    <div class="header-right" id="userControls">
+      <!-- 로그인 상태에 따라 버튼 자동 변경 -->
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- 좌측 이벤트 메뉴 -->
+    <aside id="sidebar">
+      <div class="sidebar-header">
+        <span>이벤트 메뉴</span>
+        <button class="pill-btn" style="padding: 4px 10px; font-size: 12px;" onclick="toggleSidebar()">닫기</button>
+      </div>
+      <button class="nav-item">⚔️ 유적쟁탈 (Ruin Battle)</button>
+    </aside>
+
+    <!-- 메인 영역 -->
+    <main>
+      <div class="action-bar">
+        <div class="page-title">유적쟁탈 파티 모집</div>
+        <div class="action-buttons">
+          <button class="pill-btn primary" onclick="openCreateModal()">+ 유적 파티 생성</button>
+          <button class="pill-btn" onclick="openUsersModal()">전체 사용자</button>
+        </div>
+      </div>
+
+      <!-- 파티 카드 목록 -->
+      <div class="party-grid" id="partyList"></div>
+    </main>
+  </div>
+
+  <!-- 로그인 모달 -->
+  <div class="modal-backdrop" id="loginModal">
+    <div class="modal">
+      <h3>1170 서버 로그인</h3>
+      <div class="form-group">
+        <label>연맹 태그 (Alliance)</label>
+        <select id="loginAlliance">
+          <option value="TTO">[TTO]</option>
+          <option value="170">[170]</option>
+          <option value="ETC">기타 (Other)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>인게임 닉네임 (Nickname)</label>
+        <input type="text" id="loginNickname" placeholder="예: Pingu" />
+      </div>
+      <div class="modal-actions">
+        <button class="pill-btn" onclick="closeModal('loginModal')">취소</button>
+        <button class="pill-btn primary" onclick="handleLogin()">로그인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 유적 파티 생성 모달 -->
+  <div class="modal-backdrop" id="createModal">
+    <div class="modal">
+      <h3>유적 파티 생성</h3>
+      <div class="form-group">
+        <label>유적 이름 / 목표 (Ruin Name)</label>
+        <input type="text" id="partyTitle" placeholder="예: 1번 고대유적 / 중앙유적" />
+      </div>
+      <div class="form-group">
+        <label>집결 시간 (UTC 기준)</label>
+        <input type="text" id="partyTime" placeholder="예: 13:00 UTC" />
+      </div>
+      <div class="form-group">
+        <label>최대 인원 수</label>
+        <input type="number" id="partyMax" value="5" min="2" max="30" />
+      </div>
+      <div class="form-group">
+        <label>공지 / 메모 (선택)</label>
+        <input type="text" id="partyNote" placeholder="예: 병력 12k 제한 / 집결장 핑구" />
+      </div>
+      <div class="modal-actions">
+        <button class="pill-btn" onclick="closeModal('createModal')">취소</button>
+        <button class="pill-btn primary" onclick="createParty()">생성하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 전체 사용자 모달 -->
+  <div class="modal-backdrop" id="usersModal">
+    <div class="modal">
+      <h3>등록된 전체 사용자</h3>
+      <div id="allUsersList" style="max-height: 250px; overflow-y: auto; margin-top: 10px;"></div>
+      <div class="modal-actions">
+        <button class="pill-btn" onclick="closeModal('usersModal')">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 데이터 불러오기 (현재는 브라우저 저장소 사용 -> 2단계에서 실시간 서버 연결 가능)
+    let currentUser = JSON.parse(localStorage.getItem('1170_user')) || null;
+    let parties = JSON.parse(localStorage.getItem('1170_parties')) || [];
+    let allUsers = JSON.parse(localStorage.getItem('1170_all_users')) || [];
+
+    function saveData() {
+      localStorage.setItem('1170_user', JSON.stringify(currentUser));
+      localStorage.setItem('1170_parties', JSON.stringify(parties));
+      localStorage.setItem('1170_all_users', JSON.stringify(allUsers));
+      render();
+    }
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('hidden');
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    // 로그인 처리
+    function handleLogin() {
+      const alliance = document.getElementById('loginAlliance').value;
+      const nick = document.getElementById('loginNickname').value.trim();
+      if (!nick) return alert('닉네임을 입력해 주세요!');
+
+      const fullName = `[${alliance}] ${nick}`;
+      currentUser = { alliance, nick, fullName };
+      if (!allUsers.includes(fullName)) allUsers.push(fullName);
+
+      closeModal('loginModal');
+      saveData();
+    }
+
+    function handleLogout() {
+      currentUser = null;
+      saveData();
+    }
+
+    // 파티 생성 모달 열기
+    function openCreateModal() {
+      if (!currentUser) {
+        alert('먼저 우측 상단에서 로그인을 해주세요!');
+        return openModal('loginModal');
+      }
+      openModal('createModal');
+    }
+
+    // 파티 생성
+    function createParty() {
+      const title = document.getElementById('partyTitle').value.trim();
+      const time = document.getElementById('partyTime').value.trim();
+      const max = parseInt(document.getElementById('partyMax').value) || 5;
+      const note = document.getElementById('partyNote').value.trim();
+
+      if (!title || !time) return alert('유적 이름과 시간을 입력해 주세요!');
+
+      parties.unshift({
+        id: Date.now(),
+        title,
+        time,
+        max,
+        note,
+        leader: currentUser.fullName,
+        members: [currentUser.fullName]
+      });
+
+      document.getElementById('partyTitle').value = '';
+      document.getElementById('partyTime').value = '';
+      document.getElementById('partyNote').value = '';
+      closeModal('createModal');
+      saveData();
+    }
+
+    // 파티 참가 / 취소
+    function toggleJoin(partyId) {
+      if (!currentUser) {
+        alert('파티에 신청하려면 먼저 로그인을 해주세요!');
+        return openModal('loginModal');
+      }
+      const party = parties.find(p => p.id === partyId);
+      if (!party) return;
+
+      const idx = party.members.indexOf(currentUser.fullName);
+      if (idx > -1) {
+        party.members.splice(idx, 1);
+      } else {
+        if (party.members.length >= party.max) return alert('정원이 가득 찼습니다!');
+        party.members.push(currentUser.fullName);
+      }
+      saveData();
+    }
+
+    // 파티 삭제
+    function deleteParty(partyId) {
+      if (!confirm('이 파티를 삭제할까요?')) return;
+      parties = parties.filter(p => p.id !== partyId);
+      saveData();
+    }
+
+    // 전체 사용자 보기
+    function openUsersModal() {
+      const listEl = document.getElementById('allUsersList');
+      if (allUsers.length === 0) {
+        listEl.innerHTML = '<p style="color:#94a3b8; font-size:14px;">아직 로그인한 사용자가 없습니다.</p>';
+      } else {
+        listEl.innerHTML = allUsers.map(u => `<div class="member-tag" style="display:block; margin-bottom:6px; padding:8px;">👤 ${u}</div>`).join('');
+      }
+      openModal('usersModal');
+    }
+
+    // 화면 그리기
+    function render() {
+      // 상단 유저 버튼
+      const userCtrl = document.getElementById('userControls');
+      if (currentUser) {
+        userCtrl.innerHTML = `
+          <span class="pill-btn" style="cursor:default; border-color:#3b82f6;">${currentUser.fullName}</span>
+          <button class="pill-btn" onclick="handleLogout()">로그아웃</button>
+        `;
+      } else {
+        userCtrl.innerHTML = `<button class="pill-btn primary" onclick="openModal('loginModal')">로그인</button>`;
+      }
+
+      // 파티 목록
+      const listEl = document.getElementById('partyList');
+      if (parties.length === 0) {
+        listEl.innerHTML = `<div class="empty-box">생성된 유적 파티가 없습니다. 우측 상단 <b>[+ 유적 파티 생성]</b>을 눌러 첫 파티를 만들어보세요!</div>`;
+        return;
+      }
+
+      listEl.innerHTML = parties.map(p => {
+        const isJoined = currentUser && p.members.includes(currentUser.fullName);
+        const isLeader = currentUser && p.leader === currentUser.fullName;
+        return `
+          <div class="party-card">
+            <div>
+              <span class="party-badge">⏰ ${p.time} | 인원 ${p.members.length}/${p.max}</span>
+              <div class="party-title">${p.title}</div>
+              <div class="party-meta">
+                파티장: ${p.leader}<br/>
+                ${p.note ? `메모: ${p.note}` : ''}
+              </div>
+              <div class="member-list">
+                ${p.members.map(m => `<span class="member-tag">${m}</span>`).join('')}
+              </div>
+            </div>
+            <div class="card-footer">
+              <button class="btn-full ${isJoined ? 'btn-leave' : 'btn-join'}" onclick="toggleJoin(${p.id})">
+                ${isJoined ? '참가 취소' : '파티 신청하기'}
+              </button>
+              ${isLeader ? `<button class="btn-del" onclick="deleteParty(${p.id})">삭제</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    render();
+  </script>
+</body>
+</html>
