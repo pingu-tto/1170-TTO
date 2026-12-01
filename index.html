@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>1170 - 유적 쟁탈 파티</title>
+  <title>1170 - 유적 쟁탈 & 연맹 퀴즈</title>
   <style>
     :root {
       --bg-dark: #070b14;
@@ -15,6 +15,9 @@
       --text-main: #f8fafc;
       --text-sub: #94a3b8;
       --danger: #ef4444;
+      --gold: #f59e0b;
+      --silver: #cbd5e1;
+      --emerald: #10b981;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif; }
@@ -63,9 +66,11 @@
     }
     .nav-item {
       display: block; width: 100%; text-align: left; padding: 12px 16px;
-      background: #1e3a8a; color: white; border: none; border-radius: 12px;
-      font-weight: 600; font-size: 14px; cursor: pointer; margin-bottom: 8px;
+      background: transparent; color: var(--text-sub); border: 1px solid transparent; border-radius: 12px;
+      font-weight: 600; font-size: 14px; cursor: pointer; margin-bottom: 8px; transition: 0.2s;
     }
+    .nav-item:hover { background: var(--bg-card); color: var(--text-main); }
+    .nav-item.active { background: #1e3a8a; color: white; border-color: #3b82f6; }
 
     main { flex: 1; padding: 24px; max-width: 1100px; margin: 0 auto; width: 100%; }
     .action-bar {
@@ -76,6 +81,7 @@
     .live-dot { width: 8px; height: 8px; background: #22c55e; border-radius: 50%; display: inline-block; box-shadow: 0 0 8px #22c55e; }
     .action-buttons { display: flex; gap: 8px; }
 
+    /* 유적 파티 스타일 */
     .party-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; }
     .empty-box {
       grid-column: 1 / -1; background: var(--bg-panel); border: 1px solid var(--border-color);
@@ -109,6 +115,101 @@
     .btn-leave { background: #334155; color: white; }
     .btn-del { background: rgba(239, 68, 68, 0.15); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.3); padding: 10px 14px; border-radius: 10px; cursor: pointer; }
 
+    /* 퀴즈 이벤트 스타일 */
+    .quiz-container { max-width: 720px; margin: 0 auto; }
+    .prize-banner {
+      background: linear-gradient(135deg, #065f46 0%, #0f172a 100%);
+      border: 1px solid #10b981;
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 4px 20px rgba(16, 185, 129, 0.15);
+    }
+    .prize-icon { font-size: 36px; }
+    .prize-text h3 { font-size: 18px; color: #34d399; margin-bottom: 4px; }
+    .prize-text p { font-size: 14px; color: #e2e8f0; line-height: 1.4; }
+
+    .quiz-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+    .quiz-progress-wrap {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 10px; font-size: 13px; color: var(--text-sub); font-weight: 600;
+    }
+    .progress-bar-bg {
+      width: 100%; height: 8px; background: var(--bg-dark); border-radius: 99px; overflow: hidden; margin-bottom: 24px;
+    }
+    .progress-bar-fill {
+      height: 100%; background: linear-gradient(90deg, #3b82f6, #10b981); width: 0%; transition: width 0.3s ease;
+    }
+    .q-badge {
+      display: inline-block; background: rgba(59, 130, 246, 0.2); color: #60a5fa;
+      padding: 5px 12px; border-radius: 8px; font-size: 13px; font-weight: 700; margin-bottom: 14px;
+    }
+    .q-text {
+      font-size: 17px; font-weight: 600; line-height: 1.65; margin-bottom: 18px; white-space: pre-line;
+    }
+    .q-image-wrap {
+      margin-bottom: 20px; text-align: center; background: var(--bg-dark);
+      padding: 12px; border-radius: 12px; border: 1px solid var(--border-color);
+    }
+    .q-image-wrap img {
+      max-width: 100%; max-height: 420px; border-radius: 8px; object-fit: contain;
+    }
+    .answer-row { display: flex; gap: 10px; margin-top: 12px; }
+    .answer-input {
+      flex: 1; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--border-color);
+      background: var(--bg-dark); color: white; font-size: 16px; outline: none;
+    }
+    .answer-input:focus { border-color: #3b82f6; }
+    .submit-btn {
+      padding: 0 24px; border-radius: 12px; border: none; background: var(--primary);
+      color: white; font-weight: 700; font-size: 15px; cursor: pointer; transition: 0.2s;
+    }
+    .submit-btn:hover { background: var(--primary-hover); }
+    .feedback-msg {
+      margin-top: 12px; font-size: 14px; font-weight: 600; min-height: 20px;
+    }
+    .feedback-msg.error { color: #f87171; }
+    .feedback-msg.success { color: #34d399; }
+
+    /* 실시간 랭킹 보드 */
+    .ranking-card {
+      background: var(--bg-panel); border: 1px solid var(--border-color);
+      border-radius: 16px; padding: 24px;
+    }
+    .ranking-card h3 {
+      font-size: 17px; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;
+    }
+    .rank-list { display: flex; flex-direction: column; gap: 10px; }
+    .rank-item {
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--bg-dark); border: 1px solid var(--border-color);
+      padding: 12px 16px; border-radius: 12px; font-size: 14px;
+    }
+    .rank-item.top1 { border-color: var(--gold); background: rgba(245, 158, 11, 0.08); }
+    .rank-item.top2 { border-color: var(--silver); background: rgba(203, 213, 225, 0.08); }
+    .rank-left { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+    .rank-badge {
+      padding: 3px 8px; border-radius: 6px; font-size: 12px; font-weight: 800;
+    }
+    .badge-1 { background: var(--gold); color: #000; }
+    .badge-2 { background: var(--silver); color: #000; }
+    .badge-etc { background: var(--bg-card); color: var(--text-sub); }
+    .rank-right { text-align: right; font-size: 12px; color: var(--text-sub); line-height: 1.4; }
+    .coupon-tag {
+      display: inline-block; background: #10b981; color: #000; font-weight: 800;
+      font-size: 11px; padding: 2px 6px; border-radius: 4px; margin-left: 6px;
+    }
+
+    /* 모달 */
     .modal-backdrop {
       display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75);
       align-items: center; justify-content: center; z-index: 200; padding: 16px;
@@ -144,10 +245,12 @@
         <span>이벤트 메뉴</span>
         <button class="pill-btn" style="padding: 4px 10px; font-size: 12px;" onclick="toggleSidebar()">닫기</button>
       </div>
-      <button class="nav-item">⚔️ 유적쟁탈 (Ruin Battle)</button>
+      <button class="nav-item active" id="navRuin" onclick="switchTab('ruin')">⚔️ 유적쟁탈 (Ruin Battle)</button>
+      <button class="nav-item" id="navQuiz" onclick="switchTab('quiz')">🎁 연맹 퀴즈 이벤트</button>
     </aside>
 
-    <main>
+    <!-- 1. 유적쟁탈 메인 섹션 -->
+    <main id="ruinSection">
       <div class="action-bar">
         <div class="page-title"><span class="live-dot" title="실시간 동기화 중"></span> 유적쟁탈 파티 모집</div>
         <div class="action-buttons">
@@ -158,6 +261,38 @@
 
       <div class="party-grid" id="partyList">
         <div class="empty-box">실시간 데이터를 불러오는 중입니다...</div>
+      </div>
+    </main>
+
+    <!-- 2. 연맹 퀴즈 이벤트 섹션 -->
+    <main id="quizSection" style="display: none;">
+      <div class="quiz-container">
+        <div class="action-bar">
+          <div class="page-title"><span class="live-dot"></span> 1170 연맹 퀴즈 이벤트</div>
+        </div>
+
+        <!-- 상품 안내 배너 -->
+        <div class="prize-banner">
+          <div class="prize-icon">☕</div>
+          <div class="prize-text">
+            <h3>선착순 2명에게 스타벅스 커피쿠폰 드립니다!</h3>
+            <p>총 11문제를 가장 먼저 모두 통과한 <b>1등·2등</b> 연맹원에게 스타벅스 기프티콘을 증정합니다.<br/>
+            <span style="font-size:12px; color:#a7f3d0;">※ 우측 상단에서 본인의 연맹 및 인게임 닉네임으로 로그인 후 참여해 주세요!</span></p>
+          </div>
+        </div>
+
+        <!-- 퀴즈 진행 영역 -->
+        <div class="quiz-box" id="quizContent"></div>
+
+        <!-- 실시간 선착순 순위표 -->
+        <div class="ranking-card">
+          <h3>🏆 실시간 완주 랭킹 (선착순 집계)</h3>
+          <div class="rank-list" id="quizRankingList">
+            <div style="color: var(--text-sub); font-size: 14px; text-align: center; padding: 20px;">
+              실시간 랭킹을 불러오는 중입니다...
+            </div>
+          </div>
+        </div>
       </div>
     </main>
   </div>
@@ -230,7 +365,6 @@
       onSnapshot, query, orderBy, arrayUnion, arrayRemove 
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // 사용자 Firebase 설정
     const firebaseConfig = {
       apiKey: "AIzaSyDolnJtXYyo6dOPUvnDzQRLKp1ktaeKKmc",
       authDomain: "tto-7f991.firebaseapp.com",
@@ -246,6 +380,98 @@
     let currentUser = JSON.parse(localStorage.getItem('1170_user')) || null;
     let parties = [];
     let allUsers = [];
+    let quizWinners = [];
+
+    // 퀴즈 데이터 (총 11문제)
+    const quizData = [
+      {
+        qNum: 1,
+        type: "연맹 상식",
+        question: "핑또에서 '핑'의 뜻은?",
+        image: null,
+        answers: ["핑구", "펭귄"]
+      },
+      {
+        qNum: 2,
+        type: "넌센스",
+        question: "반성문을 영어로 하면?",
+        image: null,
+        answers: ["글로벌"]
+      },
+      {
+        qNum: 3,
+        type: "넌센스",
+        question: "신데렐라가 잠을 못 자면?",
+        image: null,
+        answers: ["모짜렐라"]
+      },
+      {
+        qNum: 4,
+        type: "추리 문제",
+        question: "어두운 방 안, 테이블 위에 굳게 잠긴 금고와 낡은 메모지가 놓여 있습니다.\n메모지에 적힌 규칙을 해독하여 금고를 열 수 있는 ?에 들어갈 숫자를 입력하세요.",
+        image: "Q4.png",
+        answers: ["3"]
+      },
+      {
+        qNum: 5,
+        type: "논리 추론",
+        question: "연맹창고에서 보급품이 사라졌습니다. 용의자는 A, B, C, D 4명이고 범인은 딱 1명입니다.\n이 중 단 1명만 진실을 말하고 나머지 3명은 거짓말을 하고 있다면, 범인은 누구일까요?\n\nA: 나는 범인이 아니야\nB: C가 범인이야\nC: D가 범인이야\nD: C는 거짓말을 하고 있어",
+        image: null,
+        answers: ["A"]
+      },
+      {
+        qNum: 6,
+        type: "넌센스",
+        question: "비행기가 착륙할 때 가장 먼저 땅에 닿는 것은 무엇일까요?",
+        image: null,
+        answers: ["그림자"]
+      },
+      {
+        qNum: 7,
+        type: "초근접 확대",
+        question: "사진 속 물건은 무엇일까요?",
+        image: "Q7.png",
+        answers: ["오레오", "오레오쿠키"]
+      },
+      {
+        qNum: 8,
+        type: "초근접 확대",
+        question: "사진 속 과일은 무엇일까요?",
+        image: "Q8.jpg",
+        answers: ["키위"]
+      },
+      {
+        qNum: 9,
+        type: "글자 조합",
+        question: "그림 속에 흩어진 13글자를 조합해 완성되는 문장은?",
+        image: "Q9.png",
+        answers: ["가는말이고와야오는말이곱다"]
+      },
+      {
+        qNum: 10,
+        type: "연맹 퀴즈",
+        question: "TTO연맹의 R4는 몇 명일까요?",
+        image: null,
+        answers: ["8", "8명"]
+      },
+      {
+        qNum: 11,
+        type: "관찰력 퀴즈",
+        question: "이 그림 속에서 '모자'를 쓴 사람은 모두 몇 명일까요?",
+        image: "Q11.png",
+        answers: ["7", "7명"]
+      }
+    ];
+
+    // 퀴즈 진행 상태
+    let quizState = {
+      started: false,
+      currentIndex: 0,
+      startTime: null,
+      finished: false,
+      elapsedSec: 0,
+      finishedAtText: ""
+    };
 
     // 실시간 파티 목록 구독
     const qParties = query(collection(db, "parties"), orderBy("createdAt", "desc"));
@@ -259,8 +485,45 @@
       allUsers = snapshot.docs.map(d => d.data().fullName);
     });
 
+    // 실시간 퀴즈 완주자(선착순) 구독
+    const qWinners = query(collection(db, "quiz_winners"), orderBy("finishedAt", "asc"));
+    onSnapshot(qWinners, (snapshot) => {
+      quizWinners = snapshot.docs
+        .map(d => ({ id: d.id, ...d.data() }))
+        // TEST 닉네임은 랭킹 집계에서 제외
+        .filter(w => {
+          const nickOnly = (w.nick || w.fullName || "").replace(/^\[.*?\]\s*/, "").trim().toUpperCase();
+          return nickOnly !== "TEST";
+        });
+      renderQuizRanking();
+      if (quizState.finished) renderQuizUI();
+    });
+
     window.toggleSidebar = () => {
       document.getElementById('sidebar').classList.toggle('hidden');
+    };
+
+    window.switchTab = (tab) => {
+      const ruinSec = document.getElementById('ruinSection');
+      const quizSec = document.getElementById('quizSection');
+      const navRuin = document.getElementById('navRuin');
+      const navQuiz = document.getElementById('navQuiz');
+
+      if (tab === 'ruin') {
+        ruinSec.style.display = 'block';
+        quizSec.style.display = 'none';
+        navRuin.classList.add('active');
+        navQuiz.classList.remove('active');
+      } else {
+        ruinSec.style.display = 'none';
+        quizSec.style.display = 'block';
+        navRuin.classList.remove('active');
+        navQuiz.classList.add('active');
+        renderQuizUI();
+      }
+      if (window.innerWidth <= 768) {
+        document.getElementById('sidebar').classList.add('hidden');
+      }
     };
 
     window.openModal = (id) => document.getElementById(id).classList.add('open');
@@ -275,21 +538,24 @@
       currentUser = { alliance, nick, fullName };
       localStorage.setItem('1170_user', JSON.stringify(currentUser));
 
-      // 서버에 사용자 등록
       await setDoc(doc(db, "users", fullName), { fullName, updatedAt: Date.now() });
 
       closeModal('loginModal');
       renderUserHeader();
       renderParties();
+      renderQuizUI();
     };
 
     window.handleLogout = () => {
       currentUser = null;
       localStorage.removeItem('1170_user');
+      quizState = { started: false, currentIndex: 0, startTime: null, finished: false, elapsedSec: 0, finishedAtText: "" };
       renderUserHeader();
       renderParties();
+      renderQuizUI();
     };
 
+    // 유적 파티 기능
     window.openCreateModal = () => {
       if (!currentUser) {
         alert('먼저 우측 상단에서 로그인을 해주세요!');
@@ -307,10 +573,7 @@
       if (!title || !time) return alert('유적 이름과 시간을 입력해 주세요!');
 
       await addDoc(collection(db, "parties"), {
-        title,
-        time,
-        max,
-        note,
+        title, time, max, note,
         leader: currentUser.fullName,
         members: [currentUser.fullName],
         createdAt: Date.now()
@@ -355,6 +618,208 @@
       }
       openModal('usersModal');
     };
+
+    // 퀴즈 시작
+    window.startQuiz = () => {
+      if (!currentUser) {
+        alert('퀴즈에 참여하려면 먼저 로그인을 해주세요!');
+        return openModal('loginModal');
+      }
+      quizState = {
+        started: true,
+        currentIndex: 0,
+        startTime: Date.now(),
+        finished: false,
+        elapsedSec: 0,
+        finishedAtText: ""
+      };
+      renderQuizUI();
+    };
+
+    // 퀴즈 정답 제출
+    window.submitQuizAnswer = async () => {
+      const inputEl = document.getElementById('quizAnswerInput');
+      const feedbackEl = document.getElementById('quizFeedback');
+      if (!inputEl) return;
+
+      const rawVal = inputEl.value;
+      const cleanedVal = rawVal.replace(/\s+/g, '').toUpperCase();
+      if (!cleanedVal) {
+        feedbackEl.className = "feedback-msg error";
+        feedbackEl.textContent = "정답을 입력해 주세요!";
+        return;
+      }
+
+      const currentQ = quizData[quizState.currentIndex];
+      const isCorrect = currentQ.answers.some(ans => ans.replace(/\s+/g, '').toUpperCase() === cleanedVal);
+
+      if (!isCorrect) {
+        feedbackEl.className = "feedback-msg error";
+        feedbackEl.textContent = "❌ 오답입니다! 다시 한 번 생각해 보세요.";
+        inputEl.focus();
+        return;
+      }
+
+      // 정답 처리
+      if (quizState.currentIndex < quizData.length - 1) {
+        quizState.currentIndex++;
+        renderQuizUI();
+      } else {
+        // 모든 문제 완료!
+        const endTime = Date.now();
+        const elapsedSec = ((endTime - quizState.startTime) / 1000).toFixed(1);
+        const now = new Date();
+        const timeString = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+
+        quizState.finished = true;
+        quizState.elapsedSec = elapsedSec;
+        quizState.finishedAtText = timeString;
+
+        const isTestUser = currentUser.nick.trim().toUpperCase() === "TEST";
+
+        if (!isTestUser) {
+          // 동일 유저 중복 등록 방지 (최초 완주 기록만 유지)
+          const alreadyExists = quizWinners.some(w => w.fullName === currentUser.fullName);
+          if (!alreadyExists) {
+            await setDoc(doc(db, "quiz_winners", currentUser.fullName), {
+              fullName: currentUser.fullName,
+              nick: currentUser.nick,
+              finishedAt: endTime,
+              finishedAtText: timeString,
+              elapsedSec: elapsedSec
+            });
+          }
+        }
+
+        renderQuizUI();
+      }
+    };
+
+    function renderQuizUI() {
+      const box = document.getElementById('quizContent');
+      if (!box) return;
+
+      // 1. 시작 전 화면
+      if (!quizState.started) {
+        const isTest = currentUser && currentUser.nick.trim().toUpperCase() === "TEST";
+        box.innerHTML = `
+          <div style="text-align: center; padding: 16px 0;">
+            <h2 style="font-size: 20px; margin-bottom: 12px;">🎯 총 ${quizData.length}단계 연맹 퀴즈 챌린지</h2>
+            <p style="color: var(--text-sub); font-size: 14px; line-height: 1.6; margin-bottom: 24px;">
+              넌센스, 추리, 초근접 사물 확대, 연맹 상식 등 총 ${quizData.length}문제가 출제됩니다.<br/>
+              모든 문제를 맞히면 <b>선착순 완료 시간</b>이 자동 기록됩니다!
+            </p>
+            ${isTest ? `<p style="color: #fbbf24; font-size: 13px; margin-bottom: 16px;">⚠️ 현재 <b>TEST</b> 계정으로 접속 중입니다. 완주 후에도 랭킹에는 집계되지 않습니다.</p>` : ''}
+            <button class="pill-btn primary" style="padding: 14px 36px; font-size: 16px; font-weight: 700;" onclick="startQuiz()">
+              ${currentUser ? '퀴즈 시작하기 🚀' : '로그인하고 퀴즈 시작하기'}
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      // 2. 완료 화면
+      if (quizState.finished) {
+        const isTest = currentUser && currentUser.nick.trim().toUpperCase() === "TEST";
+        const myRankIndex = quizWinners.findIndex(w => w.fullName === currentUser.fullName);
+        const myRank = myRankIndex !== -1 ? myRankIndex + 1 : null;
+        const myRecord = myRankIndex !== -1 ? quizWinners[myRankIndex] : null;
+
+        let rankDisplayHtml = "";
+        if (isTest) {
+          rankDisplayHtml = `<div style="margin-top: 14px; color: #fbbf24; font-size: 14px;">🧪 TEST 계정 플레이 완료 (소요 시간: ${quizState.elapsedSec}초 / 랭킹 집계 제외됨)</div>`;
+        } else if (myRank) {
+          const isWinner = myRank <= 2;
+          rankDisplayHtml = `
+            <div style="margin-top: 18px; background: var(--bg-dark); border: 1px solid ${isWinner ? '#10b981' : '#334155'}; border-radius: 12px; padding: 18px;">
+              <div style="font-size: 22px; font-weight: 800; color: ${isWinner ? '#34d399' : '#60a5fa'}; margin-bottom: 6px;">
+                현재 선착순 ${myRank}등! ${isWinner ? '🎉 스타벅스 쿠폰 당첨권!' : ''}
+              </div>
+              <div style="font-size: 14px; color: var(--text-sub);">
+                완료 시각: <b style="color:#fff;">${myRecord.finishedAtText}</b> &nbsp;|&nbsp; 풀이 소요 시간: <b style="color:#fff;">${myRecord.elapsedSec}초</b>
+              </div>
+            </div>
+          `;
+        }
+
+        box.innerHTML = `
+          <div style="text-align: center; padding: 20px 0;">
+            <div style="font-size: 48px; margin-bottom: 12px;">🎊</div>
+            <h2 style="font-size: 24px; font-weight: 800; color: #f8fafc; margin-bottom: 8px;">수고하셨습니다!! :)</h2>
+            <p style="color: var(--text-sub); font-size: 15px;">${currentUser.fullName}님, 모든 문제를 통과하셨습니다.</p>
+            ${rankDisplayHtml}
+          </div>
+        `;
+        return;
+      }
+
+      // 3. 문제 풀이 화면
+      const q = quizData[quizState.currentIndex];
+      const progressPct = Math.round(((quizState.currentIndex) / quizData.length) * 100);
+
+      box.innerHTML = `
+        <div class="quiz-progress-wrap">
+          <span>문제 ${q.qNum} / ${quizData.length}</span>
+          <span>진행률 ${progressPct}%</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" style="width: ${progressPct}%;"></div>
+        </div>
+
+        <span class="q-badge">Q${q.qNum}. ${q.type}</span>
+        <div class="q-text">${q.question}</div>
+
+        ${q.image ? `
+          <div class="q-image-wrap">
+            <img src="${q.image}" alt="Q${q.qNum} 문제 이미지" />
+          </div>
+        ` : ''}
+
+        <div class="answer-row">
+          <input type="text" id="quizAnswerInput" class="answer-input" placeholder="정답을 입력하세요" autocomplete="off"
+            onkeydown="if(event.key === 'Enter') submitQuizAnswer()" />
+          <button class="submit-btn" onclick="submitQuizAnswer()">제출</button>
+        </div>
+        <div class="feedback-msg" id="quizFeedback"></div>
+      `;
+
+      setTimeout(() => {
+        const inp = document.getElementById('quizAnswerInput');
+        if (inp) inp.focus();
+      }, 50);
+    }
+
+    function renderQuizRanking() {
+      const listEl = document.getElementById('quizRankingList');
+      if (!listEl) return;
+
+      if (quizWinners.length === 0) {
+        listEl.innerHTML = `<div style="color: var(--text-sub); font-size: 14px; text-align: center; padding: 20px;">아직 완주자가 없습니다. 첫 번째 당첨자가 되어보세요! ☕</div>`;
+        return;
+      }
+
+      listEl.innerHTML = quizWinners.map((w, idx) => {
+        const rank = idx + 1;
+        const isFirst = rank === 1;
+        const isSecond = rank === 2;
+        const cardClass = isFirst ? 'top1' : (isSecond ? 'top2' : '');
+        const badgeClass = isFirst ? 'badge-1' : (isSecond ? 'badge-2' : 'badge-etc');
+
+        return `
+          <div class="rank-item ${cardClass}">
+            <div class="rank-left">
+              <span class="rank-badge ${badgeClass}">${rank}등</span>
+              <span>${w.fullName}</span>
+              ${rank <= 2 ? `<span class="coupon-tag">☕ 쿠폰 당첨</span>` : ''}
+            </div>
+            <div class="rank-right">
+              <div>완료: <b>${w.finishedAtText}</b></div>
+              <div>소요시간: ${w.elapsedSec}초</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
 
     function renderUserHeader() {
       const userCtrl = document.getElementById('userControls');
