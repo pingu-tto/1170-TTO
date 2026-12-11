@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>1170 연맹 피지컬 3종 올림픽</title>
+  <title>1170 연맹 이벤트 포털</title>
   <link rel="icon" href="data:," />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
@@ -11,12 +11,12 @@
     
     header {
       background: #1e293b; border-bottom: 1px solid #334155;
-      padding: 14px 20px; display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 20px; display: flex; justify-content: space-between; align-items: center;
       position: sticky; top: 0; z-index: 100;
     }
-    .site-title { font-size: 18px; font-weight: 800; color: #38bdf8; }
+    .site-title { font-size: 17px; font-weight: 800; color: #38bdf8; }
     .login-area { display: flex; align-items: center; gap: 8px; }
-    .user-badge { background: #0284c7; padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: 700; }
+    .user-badge { background: #0284c7; padding: 5px 11px; border-radius: 20px; font-size: 13px; font-weight: 700; }
     .user-badge.admin { background: #dc2626; }
     .btn-login {
       background: #38bdf8; color: #0f172a; border: none; padding: 7px 14px;
@@ -27,18 +27,33 @@
       border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: bold;
     }
 
-    main { flex: 1; padding: 20px 16px; max-width: 820px; margin: 0 auto; width: 100%; }
+    /* 상단 탭 바 */
+    .tab-bar {
+      background: #162032; border-bottom: 1px solid #334155;
+      display: flex; justify-content: center; gap: 8px; padding: 10px 16px;
+    }
+    .tab-btn {
+      flex: 1; max-width: 260px; padding: 11px 14px; border-radius: 10px;
+      border: 1px solid #334155; background: #1e293b; color: #94a3b8;
+      font-size: 14px; font-weight: 800; cursor: pointer; transition: 0.2s;
+    }
+    .tab-btn:hover { color: #fff; border-color: #475569; }
+    .tab-btn.active { background: #0284c7; color: #fff; border-color: #38bdf8; box-shadow: 0 2px 10px rgba(2, 132, 199, 0.35); }
+
+    main { flex: 1; padding: 20px 16px; max-width: 860px; margin: 0 auto; width: 100%; }
+    .tab-section { display: none; }
+    .tab-section.active { display: block; }
 
     .card {
       background: #1e293b; border: 1px solid #334155; border-radius: 16px;
       padding: 22px; margin-bottom: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.25);
     }
     .card h2 { font-size: 20px; margin-bottom: 10px; color: #38bdf8; }
-    .card p { color: #cbd5e1; line-height: 1.6; font-size: 14px; }
+    .card p { color: #cbd5e1; line-height: 1.65; font-size: 14px; }
 
     .btn-primary {
-      background: #0284c7; color: #fff; border: none; padding: 14px 24px;
-      border-radius: 12px; font-size: 16px; font-weight: 800; cursor: pointer; transition: 0.15s; width: 100%;
+      background: #0284c7; color: #fff; border: none; padding: 14px 22px;
+      border-radius: 12px; font-size: 15px; font-weight: 800; cursor: pointer; transition: 0.15s; width: 100%;
     }
     .btn-primary:hover { background: #0369a1; }
     .btn-primary:active { transform: scale(0.98); }
@@ -54,10 +69,10 @@
       background: #064e3b; color: #6ee7b7; border: 1px solid #10b981;
       padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 700;
     }
-    .log-list { font-size: 12px; color: #cbd5e1; max-height: 160px; overflow-y: auto; background: #0f172a; padding: 10px; border-radius: 8px; }
+    .log-list { font-size: 12px; color: #cbd5e1; max-height: 150px; overflow-y: auto; background: #0f172a; padding: 10px; border-radius: 8px; margin-bottom: 10px; }
     .log-item { padding: 4px 0; border-bottom: 1px solid #1e293b; }
 
-    /* 게임 영역 */
+    /* ================= 탭 1: 피지컬 올림픽 ================= */
     .no-select { user-select: none; -webkit-user-select: none; }
     .round-steps { display: flex; gap: 8px; margin-bottom: 18px; }
     .step-pill {
@@ -70,40 +85,36 @@
     .stage-title { font-size: 19px; font-weight: 800; color: #facc15; margin-bottom: 6px; text-align: center; }
     .stage-desc { font-size: 14px; color: #94a3b8; text-align: center; margin-bottom: 18px; }
 
-    /* Round 1: 순발력 */
     .reaction-pad {
-      height: 240px; border-radius: 16px; display: flex; flex-direction: column;
+      height: 230px; border-radius: 16px; display: flex; flex-direction: column;
       justify-content: center; align-items: center; text-align: center; padding: 20px;
       cursor: pointer; font-weight: 800; transition: background-color 0.1s;
     }
     .pad-wait { background: #dc2626; color: #fff; }
     .pad-go { background: #16a34a; color: #fff; }
     .pad-idle { background: #0f172a; border: 2px dashed #475569; color: #38bdf8; }
-    .pad-main-text { font-size: 26px; margin-bottom: 6px; }
+    .pad-main-text { font-size: 25px; margin-bottom: 6px; }
     .pad-sub-text { font-size: 14px; opacity: 0.9; font-weight: 600; }
 
-    /* Round 2: 블라인드 7.77초 */
     .clock-box {
       background: #0f172a; border: 2px solid #334155; border-radius: 16px;
-      padding: 36px 20px; text-align: center; margin-bottom: 16px;
+      padding: 34px 20px; text-align: center; margin-bottom: 16px;
     }
-    .clock-display { font-size: 48px; font-weight: 900; font-variant-numeric: tabular-nums; color: #38bdf8; letter-spacing: 2px; }
+    .clock-display { font-size: 46px; font-weight: 900; font-variant-numeric: tabular-nums; color: #38bdf8; letter-spacing: 2px; }
     .clock-hint { font-size: 13px; color: #facc15; margin-top: 8px; font-weight: 700; min-height: 20px; }
 
-    /* Round 3: 10초 광클 */
     .clicker-area { text-align: center; }
     .clicker-stats { display: flex; justify-content: space-around; background: #0f172a; padding: 14px; border-radius: 12px; margin-bottom: 16px; }
     .stat-num { font-size: 28px; font-weight: 900; color: #38bdf8; }
     .stat-label { font-size: 12px; color: #94a3b8; }
     .tap-btn {
-      width: 190px; height: 190px; border-radius: 50%; border: 6px solid #f59e0b;
+      width: 185px; height: 185px; border-radius: 50%; border: 6px solid #f59e0b;
       background: radial-gradient(circle, #fbbf24, #d97706); color: #0f172a;
       font-size: 24px; font-weight: 900; cursor: pointer; box-shadow: 0 10px 25px rgba(245, 158, 11, 0.35);
       touch-action: manipulation;
     }
     .tap-btn:active { transform: scale(0.93); }
 
-    /* 결과 & 요약 */
     .result-banner {
       background: #0f172a; border: 1px solid #38bdf8; border-radius: 12px;
       padding: 16px; text-align: center; margin-top: 16px;
@@ -115,6 +126,53 @@
     .summary-item .s-val { font-size: 16px; font-weight: 800; color: #fff; margin: 4px 0; }
     .summary-item .s-pts { font-size: 13px; font-weight: 700; color: #4ade80; }
 
+    /* ================= 탭 2: 크라임씬 추리게임 ================= */
+    .case-header {
+      background: linear-gradient(135deg, #1e1b4b, #0f172a);
+      border: 1px solid #4338ca; border-radius: 14px; padding: 18px; margin-bottom: 18px;
+    }
+    .case-tag {
+      display: inline-block; background: #dc2626; color: #fff; font-size: 11px;
+      font-weight: 800; padding: 3px 9px; border-radius: 6px; margin-bottom: 8px;
+    }
+    .clue-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px;
+    }
+    @media (min-width: 640px) {
+      .clue-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .clue-btn {
+      background: #0f172a; border: 1px solid #475569; color: #e2e8f0;
+      padding: 14px 10px; border-radius: 12px; font-size: 13px; font-weight: 700;
+      cursor: pointer; text-align: center; transition: 0.15s; display: flex; flex-direction: column; align-items: center; gap: 6px;
+    }
+    .clue-btn:hover { border-color: #38bdf8; background: #16233b; }
+    .clue-btn.active { border-color: #facc15; background: rgba(250, 204, 21, 0.12); color: #facc15; }
+    .clue-icon { font-size: 22px; }
+
+    .clue-viewer {
+      background: #0b1120; border: 1px solid #334155; border-radius: 14px;
+      padding: 18px; margin-bottom: 20px; min-height: 170px;
+    }
+    .clue-viewer h3 { font-size: 16px; color: #38bdf8; margin-bottom: 10px; border-bottom: 1px solid #1e293b; padding-bottom: 8px; }
+    .doc-box { font-size: 13.5px; line-height: 1.7; color: #cbd5e1; }
+    .doc-box strong { color: #f8fafc; }
+    .log-line { font-family: monospace; background: #111827; padding: 6px 10px; border-radius: 6px; margin-bottom: 6px; border-left: 3px solid #38bdf8; font-size: 12.5px; }
+    .chat-bubble { background: #1e293b; padding: 9px 12px; border-radius: 10px; margin-bottom: 8px; font-size: 13px; }
+    .chat-sender { font-size: 11px; color: #94a3b8; font-weight: 700; margin-bottom: 3px; }
+
+    .deduction-box {
+      background: #0f172a; border: 1px solid #475569; border-radius: 14px; padding: 18px;
+    }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 700; color: #94a3b8; margin-bottom: 6px; }
+    .form-select, .form-input {
+      width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #475569;
+      background: #1e293b; color: #fff; font-size: 15px; outline: none;
+    }
+    .form-select:focus, .form-input:focus { border-color: #38bdf8; }
+    .deduction-msg { margin-top: 12px; font-size: 14px; font-weight: 700; text-align: center; min-height: 22px; }
+
     /* 랭킹 테이블 */
     .rank-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
     .rank-table th, .rank-table td { padding: 10px 6px; text-align: center; border-bottom: 1px solid #334155; }
@@ -123,7 +181,7 @@
     .rank-2 { color: #e2e8f0; font-weight: 800; }
     .rank-3 { color: #fb923c; font-weight: 800; }
 
-    /* 로그인 모달 */
+    /* 모달 */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(0,0,0,0.75);
       display: none; justify-content: center; align-items: center; z-index: 200; padding: 16px;
@@ -142,151 +200,269 @@
 <body>
 
   <header>
-    <div class="site-title">🏅 1170 피지컬 3종 올림픽</div>
+    <div class="site-title">🏆 1170 연맹 이벤트</div>
     <div class="login-area" id="loginArea">
       <button class="btn-login" onclick="openLoginModal()">로그인</button>
     </div>
   </header>
 
+  <nav class="tab-bar">
+    <button class="tab-btn active" id="tabBtn-olympics" onclick="switchMainTab('olympics')">🏅 피지컬 3종 올림픽</button>
+    <button class="tab-btn" id="tabBtn-mystery" onclick="switchMainTab('mystery')">🕵️‍♂️ 크라임씬: 밀실 독살 사건</button>
+  </nav>
+
   <main>
     <!-- TEST 관리자 전용 실시간 모니터링 패널 -->
     <div id="adminMonitorPanel" class="admin-panel" style="display:none;">
-      <div class="admin-title">🛡️ [TEST 관리자 전용] 실시간 접속자 & 플레이 로그</div>
+      <div class="admin-title">🛡️ [TEST 관리자 전용] 실시간 접속자 & 이벤트 로그</div>
       <div style="font-size:12px; color:#94a3b8; margin-bottom:6px;">🟢 현재 온라인 접속자 (<span id="onlineCount">0</span>명)</div>
       <div class="online-chips" id="onlineUsersList"></div>
-      <div style="font-size:12px; color:#94a3b8; margin-bottom:6px;">📋 최근 도전 기록 (TEST 포함 전체)</div>
+      
+      <div style="font-size:12px; color:#94a3b8; margin-bottom:6px;">🏅 [탭1: 피지컬 올림픽] 최근 도전 로그 (TEST 포함 전체)</div>
       <div class="log-list" id="adminLogList">도전 기록 대기 중...</div>
+
+      <div style="font-size:12px; color:#94a3b8; margin-bottom:6px;">🕵️‍♂️ [탭2: 추리게임] 오답 시도 & 해결 로그</div>
+      <div class="log-list" id="mysteryAdminLogList">추리 기록 대기 중...</div>
     </div>
 
-    <!-- 게임 진행 카드 -->
-    <div class="card no-select">
-      <div class="round-steps">
-        <div class="step-pill" id="pill-1">1R 순발력</div>
-        <div class="step-pill" id="pill-2">2R 7.77초</div>
-        <div class="step-pill" id="pill-3">3R 10초광클</div>
-      </div>
+    <!-- ========================================================== -->
+    <!-- 탭 1: 피지컬 3종 올림픽                                       -->
+    <!-- ========================================================== -->
+    <section id="sec-olympics" class="tab-section active no-select">
+      <div class="card">
+        <div class="round-steps">
+          <div class="step-pill" id="pill-1">1R 순발력</div>
+          <div class="step-pill" id="pill-2">2R 7.77초</div>
+          <div class="step-pill" id="pill-3">3R 10초광클</div>
+        </div>
 
-      <!-- 0. 시작 안내 -->
-      <div id="stage-intro">
-        <h2>🔥 30초 만에 끝나는 피지컬 3종 대결!</h2>
-        <p style="margin-bottom:14px;">
-          3가지 미니게임을 연속으로 플레이해 <strong>합산 총점(최대 3,000점)</strong>으로 순위를 가립니다.<br>
-          여러 번 도전 가능하며, <strong>본인의 최고 신기록</strong>만 랭킹에 자동 등록됩니다!
-        </p>
-        <div style="background:#0f172a; padding:14px; border-radius:12px; font-size:13px; color:#cbd5e1; margin-bottom:18px; line-height:1.7;">
-          ⚡ <strong>1라운드 (순발력):</strong> 초록색 화면이 뜨자마자 터치 (최대 1,000점)<br>
-          ⏱️ <strong>2라운드 (7.77초):</strong> 가려진 시계를 보고 7.77초에 정지 (최대 1,000점)<br>
-          👆 <strong>3라운드 (10초 광클):</strong> 10초 동안 황금버튼 연타 (최대 1,000점)
+        <div id="stage-intro">
+          <h2>🔥 30초 만에 끝나는 피지컬 3종 대결!</h2>
+          <p style="margin-bottom:14px;">
+            3가지 미니게임을 연속으로 플레이해 <strong>합산 총점(최대 3,000점)</strong>으로 순위를 가립니다.<br>
+            여러 번 도전 가능하며, <strong>본인의 최고 신기록</strong>만 랭킹에 자동 등록됩니다!
+          </p>
+          <div style="background:#0f172a; padding:14px; border-radius:12px; font-size:13px; color:#cbd5e1; margin-bottom:18px; line-height:1.7;">
+            ⚡ <strong>1라운드 (순발력):</strong> 초록색 화면이 뜨자마자 터치 (최대 1,000점)<br>
+            ⏱️ <strong>2라운드 (7.77초):</strong> 가려진 시계를 보고 7.77초에 정지 (최대 1,000점)<br>
+            👆 <strong>3라운드 (10초 광클):</strong> 10초 동안 황금버튼 연타 (최대 1,000점)
+          </div>
+          <button class="btn-primary" onclick="startOlympics()">🚀 올림픽 도전 시작하기</button>
         </div>
-        <button class="btn-primary" onclick="startOlympics()">🚀 올림픽 도전 시작하기</button>
-      </div>
 
-      <!-- 1. 라운드 1: 반응속도 -->
-      <div id="stage-r1" style="display:none;">
-        <div class="stage-title">⚡ Round 1. 0.01초 순발력 테스트</div>
-        <div class="stage-desc">빨간 화면에서 기다리다가 <strong>초록색</strong>으로 바뀌는 순간 터치하세요!</div>
-        <div id="reactionPad" class="reaction-pad pad-idle" onmousedown="handleReactionClick()" ontouchstart="event.preventDefault(); handleReactionClick();">
-          <div class="pad-main-text" id="padMainText">여기를 터치하면 시작!</div>
-          <div class="pad-sub-text" id="padSubText">초록색이 되기 전에 누르면 부정출발입니다.</div>
+        <div id="stage-r1" style="display:none;">
+          <div class="stage-title">⚡ Round 1. 0.01초 순발력 테스트</div>
+          <div class="stage-desc">빨간 화면에서 기다리다가 <strong>초록색</strong>으로 바뀌는 순간 터치하세요!</div>
+          <div id="reactionPad" class="reaction-pad pad-idle" onmousedown="handleReactionClick()" ontouchstart="event.preventDefault(); handleReactionClick();">
+            <div class="pad-main-text" id="padMainText">여기를 터치하면 시작!</div>
+            <div class="pad-sub-text" id="padSubText">초록색이 되기 전에 누르면 부정출발입니다.</div>
+          </div>
+          <div id="r1ResultBox" class="result-banner" style="display:none;">
+            <div id="r1DetailText" style="font-size:15px;"></div>
+            <div class="score-highlight" id="r1ScoreText"></div>
+            <button class="btn-primary" style="margin-top:10px;" onclick="goToRound2()">다음: Round 2 (7.77초) ▶</button>
+          </div>
         </div>
-        <div id="r1ResultBox" class="result-banner" style="display:none;">
-          <div id="r1DetailText" style="font-size:15px;"></div>
-          <div class="score-highlight" id="r1ScoreText"></div>
-          <button class="btn-primary" style="margin-top:10px;" onclick="goToRound2()">다음: Round 2 (7.77초) ▶</button>
-        </div>
-      </div>
 
-      <!-- 2. 라운드 2: 블라인드 7.77초 -->
-      <div id="stage-r2" style="display:none;">
-        <div class="stage-title">⏱️ Round 2. 블라인드 7.77초를 잡아라!</div>
-        <div class="stage-desc">2.5초 후 숫자가 가려집니다. 감으로 <strong>7.77초</strong>에 맞춰 정지하세요!</div>
-        <div class="clock-box">
-          <div class="clock-display" id="clockDisplay">0.00초</div>
-          <div class="clock-hint" id="clockHint">아래 [시작] 버튼을 누르면 타이머가 출발합니다</div>
+        <div id="stage-r2" style="display:none;">
+          <div class="stage-title">⏱️ Round 2. 블라인드 7.77초를 잡아라!</div>
+          <div class="stage-desc">2.5초 후 숫자가 가려집니다. 감으로 <strong>7.77초</strong>에 맞춰 정지하세요!</div>
+          <div class="clock-box">
+            <div class="clock-display" id="clockDisplay">0.00초</div>
+            <div class="clock-hint" id="clockHint">아래 [시작] 버튼을 누르면 타이머가 출발합니다</div>
+          </div>
+          <button id="clockActionBtn" class="btn-primary" onclick="handleClockBtn()">⏱️ 타이머 시작</button>
+          <div id="r2ResultBox" class="result-banner" style="display:none;">
+            <div id="r2DetailText" style="font-size:15px;"></div>
+            <div class="score-highlight" id="r2ScoreText"></div>
+            <button class="btn-primary" style="margin-top:10px;" onclick="goToRound3()">다음: Round 3 (10초 광클) ▶</button>
+          </div>
         </div>
-        <button id="clockActionBtn" class="btn-primary" onclick="handleClockBtn()">⏱️ 타이머 시작</button>
-        <div id="r2ResultBox" class="result-banner" style="display:none;">
-          <div id="r2DetailText" style="font-size:15px;"></div>
-          <div class="score-highlight" id="r2ScoreText"></div>
-          <button class="btn-primary" style="margin-top:10px;" onclick="goToRound3()">다음: Round 3 (10초 광클) ▶</button>
-        </div>
-      </div>
 
-      <!-- 3. 라운드 3: 10초 광클 -->
-      <div id="stage-r3" style="display:none;">
-        <div class="stage-title">👆 Round 3. 10초 광클 챌린지</div>
-        <div class="stage-desc">첫 터치와 동시에 10초 카운트가 시작됩니다. 최대한 빠르게 연타하세요!</div>
-        <div class="clicker-area">
-          <div class="clicker-stats">
-            <div>
-              <div class="stat-num" id="clickTimeLeft">10.0초</div>
-              <div class="stat-label">남은 시간</div>
+        <div id="stage-r3" style="display:none;">
+          <div class="stage-title">👆 Round 3. 10초 광클 챌린지</div>
+          <div class="stage-desc">첫 터치와 동시에 10초 카운트가 시작됩니다. 최대한 빠르게 연타하세요!</div>
+          <div class="clicker-area">
+            <div class="clicker-stats">
+              <div>
+                <div class="stat-num" id="clickTimeLeft">10.0초</div>
+                <div class="stat-label">남은 시간</div>
+              </div>
+              <div>
+                <div class="stat-num" id="clickCountDisplay">0회</div>
+                <div class="stat-label">현재 터치 수</div>
+              </div>
             </div>
-            <div>
-              <div class="stat-num" id="clickCountDisplay">0회</div>
-              <div class="stat-label">현재 터치 수</div>
+            <button id="tapBtn" class="tap-btn" onmousedown="handleTapClick()" ontouchstart="event.preventDefault(); handleTapClick();">연타!<br>TAP!</button>
+          </div>
+          <div id="r3ResultBox" class="result-banner" style="display:none;">
+            <div id="r3DetailText" style="font-size:15px;"></div>
+            <div class="score-highlight" id="r3ScoreText"></div>
+            <button class="btn-primary" style="margin-top:10px;" onclick="finishOlympics()">🏆 최종 합산 결과 보기</button>
+          </div>
+        </div>
+
+        <div id="stage-finish" style="display:none; text-align:center;">
+          <h2 style="font-size:24px; color:#facc15;">🎉 수고하셨습니다!! :)</h2>
+          <p id="finalUserTitle" style="margin-top:6px; font-size:15px;"></p>
+          <div class="score-highlight" style="font-size:34px; margin:14px 0;" id="finalTotalScore">0점</div>
+          <div id="recordBadge" style="font-size:13px; color:#4ade80; font-weight:700; margin-bottom:10px;"></div>
+
+          <div class="summary-grid">
+            <div class="summary-item">
+              <div class="s-title">1R 순발력</div>
+              <div class="s-val" id="sumR1Val">-</div>
+              <div class="s-pts" id="sumR1Pts">0점</div>
+            </div>
+            <div class="summary-item">
+              <div class="s-title">2R 7.77초</div>
+              <div class="s-val" id="sumR2Val">-</div>
+              <div class="s-pts" id="sumR2Pts">0점</div>
+            </div>
+            <div class="summary-item">
+              <div class="s-title">3R 10초광클</div>
+              <div class="s-val" id="sumR3Val">-</div>
+              <div class="s-pts" id="sumR3Pts">0점</div>
             </div>
           </div>
-          <button id="tapBtn" class="tap-btn" onmousedown="handleTapClick()" ontouchstart="event.preventDefault(); handleTapClick();">연타!<br>TAP!</button>
-        </div>
-        <div id="r3ResultBox" class="result-banner" style="display:none;">
-          <div id="r3DetailText" style="font-size:15px;"></div>
-          <div class="score-highlight" id="r3ScoreText"></div>
-          <button class="btn-primary" style="margin-top:10px;" onclick="finishOlympics()">🏆 최종 합산 결과 보기</button>
+
+          <button class="btn-primary" onclick="startOlympics()">🔄 기록 경신 재도전하기</button>
         </div>
       </div>
 
-      <!-- 4. 최종 결과 화면 -->
-      <div id="stage-finish" style="display:none; text-align:center;">
-        <h2 style="font-size:24px; color:#facc15;">🎉 수고하셨습니다!! :)</h2>
-        <p id="finalUserTitle" style="margin-top:6px; font-size:15px;"></p>
-        <div class="score-highlight" style="font-size:34px; margin:14px 0;" id="finalTotalScore">0점</div>
-        <div id="recordBadge" style="font-size:13px; color:#4ade80; font-weight:700; margin-bottom:10px;"></div>
+      <div class="card">
+        <h2>🏆 실시간 명예의 전당 (최고점순)</h2>
+        <p style="font-size:13px; color:#94a3b8;">3개 라운드 합산 최고 기록 기준으로 실시간 순위가 반영됩니다.</p>
+        <div style="overflow-x:auto;">
+          <table class="rank-table">
+            <thead>
+              <tr>
+                <th>등수</th>
+                <th>닉네임</th>
+                <th>총점</th>
+                <th>1R 순발력</th>
+                <th>2R 7.77초</th>
+                <th>3R 광클</th>
+              </tr>
+            </thead>
+            <tbody id="olympicsRankingList">
+              <tr><td colspan="6" style="color:#64748b;">아직 도전자가 없습니다. 첫 1등에 도전하세요!</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
 
-        <div class="summary-grid">
-          <div class="summary-item">
-            <div class="s-title">1R 순발력</div>
-            <div class="s-val" id="sumR1Val">-</div>
-            <div class="s-pts" id="sumR1Pts">0점</div>
-          </div>
-          <div class="summary-item">
-            <div class="s-title">2R 7.77초</div>
-            <div class="s-val" id="sumR2Val">-</div>
-            <div class="s-pts" id="sumR2Pts">0점</div>
-          </div>
-          <div class="summary-item">
-            <div class="s-title">3R 10초광클</div>
-            <div class="s-val" id="sumR3Val">-</div>
-            <div class="s-pts" id="sumR3Pts">0점</div>
-          </div>
+    <!-- ========================================================== -->
+    <!-- 탭 2: 크라임씬 추리게임                                      -->
+    <!-- ========================================================== -->
+    <section id="sec-mystery" class="tab-section">
+      <div class="card">
+        <div class="case-header">
+          <span class="case-tag">CASE #01 · 고난도 수사</span>
+          <h2 style="color:#f8fafc; margin-bottom:8px;">🕵️‍♂️ 제7구역 사령실 밀실 독살 사건</h2>
+          <p style="font-size:13.5px; color:#cbd5e1;">
+            어젯밤 <strong>23:55</strong>, 외부와 철저히 차단된 제7구역 지하 사령실 안에서 부사령관 <strong>'카일'</strong>이 책상에 엎드린 채 사망한 상태로 발견되었다.<br>
+            사령실 복도 외곽 CCTV는 정상 작동 중이었으며, <strong>23:00부터 23:55까지 복도를 지나간 외부인은 단 한 명도 없었다.</strong><br>
+            아래 <strong>6가지 현장 단서</strong>를 모두 조사하여 진범과 결정적 증거, 그리고 사령실 금고 해제 코드를 밝혀내라!
+          </p>
         </div>
 
-        <button class="btn-primary" onclick="startOlympics()">🔄 기록 경신 재도전하기</button>
-      </div>
-    </div>
+        <div style="font-size:13px; font-weight:700; color:#94a3b8; margin-bottom:10px;">📂 현장 단서 열람 (클릭하여 조사)</div>
+        <div class="clue-grid">
+          <button class="clue-btn active" id="cbtn-0" onclick="openClue(0)">
+            <span class="clue-icon">🩺</span>
+            <span>1. 부검 & 현장 감식서</span>
+          </button>
+          <button class="clue-btn" id="cbtn-1" onclick="openClue(1)">
+            <span class="clue-icon">🗣️</span>
+            <span>2. 용의자 4인 진술서</span>
+          </button>
+          <button class="clue-btn" id="cbtn-2" onclick="openClue(2)">
+            <span class="clue-icon">🖥️</span>
+            <span>3. 사령실 IoT 시스템 로그</span>
+          </button>
+          <button class="clue-btn" id="cbtn-3" onclick="openClue(3)">
+            <span class="clue-icon">💉</span>
+            <span>4. 의무실 & 창고 보안 로그</span>
+          </button>
+          <button class="clue-btn" id="cbtn-4" onclick="openClue(4)">
+            <span class="clue-icon">📱</span>
+            <span>5. 피해자 단말기 & 메모</span>
+          </button>
+          <button class="clue-btn" id="cbtn-5" onclick="openClue(5)">
+            <span class="clue-icon">📡</span>
+            <span>6. 기지 무전 & 서버 기록</span>
+          </button>
+        </div>
 
-    <!-- 실시간 랭킹 카드 -->
-    <div class="card">
-      <h2>🏆 실시간 명예의 전당 (최고점순)</h2>
-      <p style="font-size:13px; color:#94a3b8;">3개 라운드 합산 최고 기록 기준으로 실시간 순위가 반영됩니다.</p>
-      <div style="overflow-x:auto;">
+        <div class="clue-viewer" id="clueViewer"></div>
+
+        <!-- 최종 추리 제출 폼 -->
+        <div class="deduction-box" id="deductionFormArea">
+          <h3 style="color:#facc15; font-size:17px; margin-bottom:6px;">🔐 최종 수사 결과 제출</h3>
+          <p style="font-size:12.5px; color:#94a3b8; margin-bottom:14px;">
+            세 항목이 <strong>모두 정확히 일치</strong>해야 사건이 해결됩니다. (오답 제출 시 30초간 재제출 제한)
+          </p>
+
+          <div class="form-group">
+            <label>1. 진범 지목</label>
+            <select id="susSelect" class="form-select">
+              <option value="">-- 진범을 선택하세요 --</option>
+              <option value="세라">세라 (통신장교)</option>
+              <option value="마르코">마르코 (보급관)</option>
+              <option value="엘레나">엘레나 (의무관)</option>
+              <option value="빅터">빅터 (경비대장)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>2. 진범의 알리바이를 무너뜨린 결정적 증거</label>
+            <select id="evidSelect" class="form-select">
+              <option value="">-- 결정적 증거물을 선택하세요 --</option>
+              <option value="창고 전력 로그">지하 창고 전력 차단 로그</option>
+              <option value="약품 냉장고 로그">의무실 약품 냉장고 마스터키 출고 로그</option>
+              <option value="북문 초소 무전">북문 초소 정기 무전 교신 기록</option>
+              <option value="보안 서버 IP 기록">통신실 보안 서버 접속 IP 기록</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>3. 사령실 금고 해제 코드 (숫자 4자리)</label>
+            <input type="text" id="codeInput" class="form-input" maxlength="4" placeholder="단서 5번의 규칙에 따라 숫자 4자리 입력" />
+          </div>
+
+          <button class="btn-primary" id="submitDeductionBtn" onclick="submitMystery()">⚖️ 수사 결과 제출하기</button>
+          <div class="deduction-msg" id="mysteryFeedback"></div>
+        </div>
+
+        <!-- 사건 해결 완료 배너 -->
+        <div id="mysterySolvedBox" style="display:none; text-align:center; padding:24px 12px; background:#0f172a; border:1px solid #10b981; border-radius:14px;">
+          <h3 style="font-size:24px; color:#4ade80; margin-bottom:8px;">🎉 사건 해결! 수고하셨습니다!! :)</h3>
+          <p id="mysterySolvedUser" style="font-size:15px; color:#e2e8f0;"></p>
+          <p style="font-size:13px; color:#94a3b8; margin-top:8px;">완벽한 추리였습니다! 아래 명예의 전당에서 선착순 등수를 확인하세요.</p>
+        </div>
+      </div>
+
+      <!-- 추리게임 선착순 명예의 전당 -->
+      <div class="card">
+        <h2>🕵️‍♂️ 명탐정 명예의 전당 (선착순 해결)</h2>
+        <p style="font-size:13px; color:#94a3b8;">사건의 진범과 트릭을 모두 밝혀낸 순서대로 실시간 기록됩니다.</p>
         <table class="rank-table">
           <thead>
             <tr>
-              <th>등수</th>
-              <th>닉네임</th>
-              <th>총점</th>
-              <th>1R 순발력</th>
-              <th>2R 7.77초</th>
-              <th>3R 광클</th>
+              <th style="width:18%;">등수</th>
+              <th style="width:42%;">닉네임</th>
+              <th style="width:20%;">시도 횟수</th>
+              <th style="width:20%;">해결 시각</th>
             </tr>
           </thead>
-          <tbody id="olympicsRankingList">
-            <tr><td colspan="6" style="color:#64748b;">아직 도전자가 없습니다. 첫 1등에 도전하세요!</td></tr>
+          <tbody id="mysteryRankingList">
+            <tr><td colspan="4" style="color:#64748b;">아직 사건을 해결한 탐정이 없습니다. 첫 번째 해결자가 되어보세요!</td></tr>
           </tbody>
         </table>
       </div>
-    </div>
+    </section>
   </main>
 
   <!-- 로그인 모달 -->
@@ -324,8 +500,6 @@
     let sessionId = localStorage.getItem("alliance_sid") || ("sid_" + Math.random().toString(36).substring(2, 10));
     localStorage.setItem("alliance_sid", sessionId);
 
-    let scores = { r1Pts: 0, r1Text: "", r2Pts: 0, r2Text: "", r3Pts: 0, r3Text: "" };
-
     function isTestUser(name) {
       return (name || "").trim().toUpperCase() === "TEST";
     }
@@ -336,6 +510,13 @@
       const s = String(dateObj.getSeconds()).padStart(2, "0");
       return `${h}:${m}:${s}`;
     }
+
+    window.switchMainTab = function (tabName) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-section").forEach(s => s.classList.remove("active"));
+      document.getElementById(`tabBtn-${tabName}`).classList.add("active");
+      document.getElementById(`sec-${tabName}`).classList.add("active");
+    };
 
     function updateUserUI() {
       const loginArea = document.getElementById("loginArea");
@@ -353,6 +534,7 @@
       adminPanel.style.display = isTestUser(currentUser) ? "block" : "none";
     }
 
+    // 실시간 온라인 접속자
     async function sendPresence() {
       try {
         const displayName = currentUser || `비로그인(${sessionId.slice(-4)})`;
@@ -377,14 +559,19 @@
         : `<span style="font-size:12px; color:#64748b;">접속자 없음</span>`;
     });
 
-    onSnapshot(query(collection(db, "olympics_logs"), orderBy("createdAt", "desc"), limit(20)), (snap) => {
+    /* ========================================================== */
+    /* 탭 1: 피지컬 3종 올림픽 로직                                  */
+    /* ========================================================== */
+    let scores = { r1Pts: 0, r1Text: "", r2Pts: 0, r2Text: "", r3Pts: 0, r3Text: "" };
+
+    onSnapshot(query(collection(db, "olympics_logs"), orderBy("createdAt", "desc"), limit(15)), (snap) => {
       const box = document.getElementById("adminLogList");
       const items = [];
       snap.forEach(docSnap => {
         const d = docSnap.data();
         items.push(`<div class="log-item">[${d.timeText}] <strong>${d.nickname}</strong> : ${d.totalScore}점 (1R:${d.r1Text} / 2R:${d.r2Text} / 3R:${d.r3Text})</div>`);
       });
-      box.innerHTML = items.length ? items.join("") : "아직 완료된 플레이 기록이 없습니다.";
+      box.innerHTML = items.length ? items.join("") : "도전 기록 대기 중...";
     });
 
     onSnapshot(query(collection(db, "olympics_ranking"), orderBy("totalScore", "desc")), (snap) => {
@@ -394,26 +581,15 @@
         const d = docSnap.data();
         if (!isTestUser(d.nickname)) rows.push(d);
       });
-
       if (rows.length === 0) {
         tbody.innerHTML = `<tr><td colspan="6" style="color:#64748b;">아직 도전자가 없습니다. 첫 1등에 도전하세요!</td></tr>`;
         return;
       }
-
       tbody.innerHTML = rows.map((r, i) => {
         const rank = i + 1;
         const cls = rank === 1 ? "rank-1" : rank === 2 ? "rank-2" : rank === 3 ? "rank-3" : "";
         const medal = rank === 1 ? "🥇 1등" : rank === 2 ? "🥈 2등" : rank === 3 ? "🥉 3등" : `${rank}등`;
-        return `
-          <tr>
-            <td class="${cls}">${medal}</td>
-            <td style="font-weight:700;">${r.nickname}</td>
-            <td style="color:#facc15; font-weight:800;">${r.totalScore}점</td>
-            <td style="color:#cbd5e1;">${r.r1Text}</td>
-            <td style="color:#cbd5e1;">${r.r2Text}</td>
-            <td style="color:#cbd5e1;">${r.r3Text}</td>
-          </tr>
-        `;
+        return `<tr><td class="${cls}">${medal}</td><td style="font-weight:700;">${r.nickname}</td><td style="color:#facc15; font-weight:800;">${r.totalScore}점</td><td style="color:#cbd5e1;">${r.r1Text}</td><td style="color:#cbd5e1;">${r.r2Text}</td><td style="color:#cbd5e1;">${r.r3Text}</td></tr>`;
       }).join("");
     });
 
@@ -440,9 +616,7 @@
       showStage("stage-r1", 1);
     };
 
-    /* ROUND 1: 반응속도 */
     let r1State = "idle", r1Timer = null, r1GreenTime = 0;
-
     function resetRound1() {
       r1State = "idle";
       if (r1Timer) clearTimeout(r1Timer);
@@ -460,14 +634,13 @@
         pad.className = "reaction-pad pad-wait";
         document.getElementById("padMainText").textContent = "기다리세요...";
         document.getElementById("padSubText").textContent = "초록색으로 바뀌면 즉시 터치!";
-        const delay = 1500 + Math.random() * 2500;
         r1Timer = setTimeout(() => {
           r1State = "ready";
           r1GreenTime = performance.now();
           pad.className = "reaction-pad pad-go";
           document.getElementById("padMainText").textContent = "지금 터치!!";
           document.getElementById("padSubText").textContent = "CLICK NOW!";
-        }, delay);
+        }, 1500 + Math.random() * 2500);
       } else if (r1State === "waiting") {
         clearTimeout(r1Timer);
         r1State = "idle";
@@ -491,9 +664,7 @@
       }
     };
 
-    /* ROUND 2: 블라인드 7.77초 */
     let r2State = "idle", r2Start = 0, r2Raf = null;
-
     window.goToRound2 = function () {
       r2State = "idle";
       if (r2Raf) cancelAnimationFrame(r2Raf);
@@ -516,13 +687,11 @@
         r2Start = performance.now();
         btn.textContent = "🛑 7.77초에 정지!";
         hint.textContent = "2.5초가 지나면 숫자가 숨겨집니다...";
-
         function tick() {
           if (r2State !== "running") return;
           const elapsed = (performance.now() - r2Start) / 1000;
-          if (elapsed < 2.5) {
-            disp.textContent = `${elapsed.toFixed(2)}초`;
-          } else {
+          if (elapsed < 2.5) disp.textContent = `${elapsed.toFixed(2)}초`;
+          else {
             disp.textContent = "??.??초";
             hint.textContent = "🙈 블라인드 작동 중! 머릿속으로 세어서 정지하세요!";
           }
@@ -548,9 +717,7 @@
       }
     };
 
-    /* ROUND 3: 10초 광클 */
     let r3State = "idle", r3Clicks = 0, r3Start = 0, r3Interval = null;
-
     window.goToRound3 = function () {
       r3State = "idle";
       r3Clicks = 0;
@@ -564,7 +731,6 @@
 
     window.handleTapClick = function () {
       if (r3State === "done") return;
-
       if (r3State === "idle") {
         r3State = "running";
         r3Start = performance.now();
@@ -575,25 +741,21 @@
             clearInterval(r3Interval);
             r3State = "done";
             document.getElementById("tapBtn").style.display = "none";
-
             const pts = Math.min(1000, r3Clicks * 12);
             scores.r3Pts = pts;
             scores.r3Text = `${r3Clicks}회`;
-
             document.getElementById("r3DetailText").textContent = `10초 동안 총 ${r3Clicks}회 연타 성공!`;
             document.getElementById("r3ScoreText").textContent = `+ ${pts}점 획득!`;
             document.getElementById("r3ResultBox").style.display = "block";
           }
         }, 50);
       }
-
       if (r3State === "running") {
         r3Clicks++;
         document.getElementById("clickCountDisplay").textContent = `${r3Clicks}회`;
       }
     };
 
-    /* 최종 완료 & DB 저장 */
     window.finishOlympics = async function () {
       const totalScore = scores.r1Pts + scores.r2Pts + scores.r3Pts;
       showStage("stage-finish", 4);
@@ -608,15 +770,8 @@
       document.getElementById("sumR3Pts").textContent = `${scores.r3Pts}점`;
 
       const timeText = formatTimeHMS(new Date());
-
       addDoc(collection(db, "olympics_logs"), {
-        nickname: currentUser,
-        totalScore,
-        r1Text: scores.r1Text,
-        r2Text: scores.r2Text,
-        r3Text: scores.r3Text,
-        timeText,
-        createdAt: Date.now()
+        nickname: currentUser, totalScore, r1Text: scores.r1Text, r2Text: scores.r2Text, r3Text: scores.r3Text, timeText, createdAt: Date.now()
       }).catch(() => {});
 
       if (isTestUser(currentUser)) {
@@ -629,12 +784,7 @@
         const snap = await getDoc(rankRef);
         if (!snap.exists() || totalScore > (snap.data().totalScore || 0)) {
           await setDoc(rankRef, {
-            nickname: currentUser,
-            totalScore,
-            r1Text: scores.r1Text,
-            r2Text: scores.r2Text,
-            r3Text: scores.r3Text,
-            updatedAt: Date.now()
+            nickname: currentUser, totalScore, r1Text: scores.r1Text, r2Text: scores.r2Text, r3Text: scores.r3Text, updatedAt: Date.now()
           });
           document.getElementById("recordBadge").textContent = "🎊 개인 최고 신기록 달성! 랭킹에 반영되었습니다!";
         } else {
@@ -643,6 +793,225 @@
       } catch (e) {}
     };
 
+    /* ========================================================== */
+    /* 탭 2: 크라임씬 추리게임 로직                                  */
+    /* ========================================================== */
+    const mysteryClues = [
+      {
+        title: "🩺 단서 1. 부검 소견서 & 현장 감식 보고",
+        html: `
+          <div class="doc-box">
+            <p style="margin-bottom:8px;"><strong>[사망 추정 시각]</strong> 어젯밤 <strong>23:40 ~ 23:50</strong> 사이</p>
+            <p style="margin-bottom:8px;"><strong>[직접 사인]</strong> 신경독성 근이완제 <strong>'석시닐콜린(Succinylcholine)'</strong> 과다 복용으로 인한 급성 호흡마비.</p>
+            <p style="margin-bottom:8px;"><strong>[독성학적 소견]</strong> 이 약물은 액체에 희석해 섭취할 경우 <strong>복용 후 2~3분 이내</strong>에 즉각 전신 마비와 사망에 이르게 함. 무색·무취이며 일반 병사는 접근 불가한 <strong>1급 통제 의약품</strong>.</p>
+            <p><strong>[현장 감식]</strong> 사령실 책상 위 따뜻한 에스프레소 머그잔에서 치사량의 독극물 반응이 검출됨. 외부 창문은 안쪽에서 잠겨 있었고 환기구 역시 성인이 통과할 수 없는 크기임.</p>
+          </div>
+        `
+      },
+      {
+        title: "🗣️ 단서 2. 용의자 4인의 1차 진술서 (23:00 ~ 24:00 행적)",
+        html: `
+          <div class="doc-box">
+            <div class="chat-bubble">
+              <div class="chat-sender">👩‍💻 세라 (통신장교) — 사령실 옆 통신실 근무</div>
+              "저는 23:00부터 자정까지 계속 2층 통신실에서 연맹 암호 주파수를 점검하고 있었어요. 23:45에는 보안 서버 백업도 직접 실행했는걸요. 사령실 쪽은 내려가지도 않았습니다."
+            </div>
+            <div class="chat-bubble">
+              <div class="chat-sender">📦 마르코 (보급관) — 지하 물자 창고 담당</div>
+              "전 23:25에 지하 1층 보급 창고로 내려가서 자정까지 혼자 군량미 재고 실사를 했습니다. 요즘 창고 수량이 자꾸 안 맞아서 야근을 했어요. 맹세코 사령실엔 안 갔습니다!"
+            </div>
+            <div class="chat-bubble">
+              <div class="chat-sender">👩‍⚕️ 엘레나 (의무관) — 1층 의무실 당직</div>
+              "어젯밤 23:15에 회진을 마치고 의무실 안쪽 당직실 침대에 누워 바로 잠들었습니다. 다음 날 새벽 사이렌이 울릴 때까지 한 번도 깨지 않았어요. 약품 냉장고 열쇠는 항상 제 가운 주머니에 넣고 잡니다."
+            </div>
+            <div class="chat-bubble">
+              <div class="chat-sender">🛡️ 빅터 (경비대장) — 기지 외곽 순찰</div>
+              "23:10부터 자정까지 북문 외곽 성벽 순찰 중이었습니다. 사령실은 지하 1층 중앙 구역이라 제가 순찰하던 북문과는 정반대 위치입니다."
+            </div>
+          </div>
+        `
+      },
+      {
+        title: "🖥️ 단서 3. 지하 1층 사령실 IoT 시스템 자동 로그",
+        html: `
+          <div class="doc-box">
+            <p style="font-size:12.5px; color:#94a3b8; margin-bottom:10px;">* 사령실은 방음·단열 설계가 되어 있으며, 출입문 개폐 시 외부 냉기가 유입됩니다.</p>
+            <div class="log-line">[22:50:12] 사령실 출입문 잠금 (부사령관 카일 입실)</div>
+            <div class="log-line">[23:10:00] 실내 온도 23.5℃ / 습도 45% (정상)</div>
+            <div class="log-line">[23:41:08] <strong>사령실 내장 에스프레소 머신 작동 (1잔 추출)</strong></div>
+            <div class="log-line">[23:42:19] <strong>출입문 개폐 감지 (열림 4초 후 닫힘) → 실내 온도 21.8℃로 급락</strong></div>
+            <div class="log-line">[23:55:04] 야간 순찰병이 문 두드린 후 마스터키로 강제 개방 (시신 발견)</div>
+            <p style="font-size:12.5px; color:#facc15; margin-top:8px;">※ 참고: 사령실 복도 외곽 CCTV에는 23:00 이후 아무도 찍히지 않았으나, <strong>의무실 및 보급 창고와 연결된 지하 비상 통로(사각지대)</strong>는 CCTV가 설치되어 있지 않음.</p>
+          </div>
+        `
+      },
+      {
+        title: "💉 단서 4. 의무실 & 보급 창고 보안 로그",
+        html: `
+          <div class="doc-box">
+            <p style="font-weight:700; color:#38bdf8; margin-bottom:6px;">[1층 의무실 1급 통제 약품 냉장고 개폐 로그]</p>
+            <div class="log-line">[18:20:11] 출고: 진통제 2앰플 (인증: 엘레나 마스터키)</div>
+            <div class="log-line">[23:38:05] <strong>출고: 석시닐콜린 1바이알 (인증: 엘레나 마스터키)</strong></div>
+            <p style="font-size:12.5px; color:#94a3b8; margin-bottom:12px;">* 해당 냉장고는 생체 지문 + 마스터키 이중 인증 방식이며 복제 불가능.</p>
+
+            <p style="font-weight:700; color:#38bdf8; margin-bottom:6px;">[지하 1층 보급 창고 전력 & 출입 로그]</p>
+            <div class="log-line">[23:24:50] 창고 출입문 열림 (인증: 보급관 마르코)</div>
+            <div class="log-line">[23:35:14] <strong>창고 내부 조명 및 전력 전체 차단 (소등)</strong></div>
+            <div class="log-line">[23:52:40] 창고 출입문 닫힘 (퇴실)</div>
+          </div>
+        `
+      },
+      {
+        title: "📱 단서 5. 피해자 카일의 단말기 & 책상 위 메모",
+        html: `
+          <div class="doc-box">
+            <div class="chat-bubble">
+              <div class="chat-sender">💬 [23:12] 보급관 마르코 → 부사령관 카일</div>
+              "부사령관님, 창고에 빈 상자가 좀 많아서 오늘 밤늦게까지 혼자 재고 정리 좀 하겠습니다."
+            </div>
+            <div class="chat-bubble">
+              <div class="chat-sender">💬 [23:36] 부사령관 카일 → 의무관 엘레나</div>
+              "엘레나 의무관, 자네가 어제 보고한 보급품 횡령 의심 장부 원본을 방금 사령실 금고에 넣었네. 피곤해서 커피 한 잔 내리고 자려는데, 혹시 아직 안 잤으면 잠깐 들러서 확인 사인 좀 해주겠나?"
+            </div>
+            <div style="background:#1e1b4b; border:1px dashed #818cf8; padding:12px; border-radius:10px; margin-top:10px;">
+              <div style="font-weight:800; color:#facc15; margin-bottom:4px;">📝 사령실 개인 금고 비밀번호 힌트 메모</div>
+              <p style="font-size:13px; color:#e2e8f0;">
+                "기밀 금고 해제 코드는 매번 바뀐다. 이번 사건의 진실을 밝힌 자라면, <strong>범인이 통제 구역에서 흉기(독극물)를 꺼낸 정확한 시각(24시간제 숫자 4자리, 예: 0915)</strong>을 입력해 금고를 열어라."
+              </p>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: "📡 단서 6. 기지 무전 교신 & 서버 접속 기록",
+        html: `
+          <div class="doc-box">
+            <div class="log-line">[23:40:00] 북문 외곽 초소 정기 무전: "북문 이상 무." (음성 성문 일치: 경비대장 빅터)</div>
+            <div class="log-line">[23:45:18] 2층 통신실 메인 콘솔 보안 백업 실행 (단말기 ID: SERA-01 / 생체 홍채 인증 완료)</div>
+            <div class="log-line">[23:48:02] 지하 1층 보급 창고 소각로 온도 일시 상승 (종이류 소각 흔적 발견)</div>
+            <p style="font-size:12.5px; color:#94a3b8; margin-top:8px;">* 보급관 마르코는 어두운 창고에서 횡령 장부 사본을 몰래 태우느라 거짓 진술을 했으나, 사령실이나 의무실에 접근한 흔적은 전혀 없음.</p>
+          </div>
+        `
+      }
+    ];
+
+    window.openClue = function (idx) {
+      document.querySelectorAll(".clue-btn").forEach((b, i) => {
+        b.classList.toggle("active", i === idx);
+      });
+      const c = mysteryClues[idx];
+      document.getElementById("clueViewer").innerHTML = `<h3>${c.title}</h3>${c.html}`;
+    };
+    openClue(0);
+
+    let attemptCount = 0;
+    let cooldownUntil = 0;
+
+    // 추리게임 관리자 로그 구독
+    onSnapshot(query(collection(db, "mystery_logs"), orderBy("createdAt", "desc"), limit(15)), (snap) => {
+      const box = document.getElementById("mysteryAdminLogList");
+      const items = [];
+      snap.forEach(docSnap => {
+        const d = docSnap.data();
+        const badge = d.isCorrect ? `<span style="color:#4ade80;">[해결성공]</span>` : `<span style="color:#f87171;">[오답]</span>`;
+        items.push(`<div class="log-item">[${d.timeText}] ${badge} <strong>${d.nickname}</strong> → 범인:${d.suspect} / 증거:${d.evidence} / 코드:${d.code}</div>`);
+      });
+      box.innerHTML = items.length ? items.join("") : "추리 기록 대기 중...";
+    });
+
+    // 추리게임 명예의 전당 구독
+    onSnapshot(query(collection(db, "mystery_winners"), orderBy("solvedAtMs", "asc")), (snap) => {
+      const tbody = document.getElementById("mysteryRankingList");
+      const rows = [];
+      snap.forEach(docSnap => {
+        const d = docSnap.data();
+        if (!isTestUser(d.nickname)) rows.push(d);
+      });
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" style="color:#64748b;">아직 사건을 해결한 탐정이 없습니다. 첫 번째 해결자가 되어보세요!</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map((r, i) => {
+        const rank = i + 1;
+        const cls = rank === 1 ? "rank-1" : rank === 2 ? "rank-2" : rank === 3 ? "rank-3" : "";
+        const medal = rank === 1 ? "🥇 1등" : rank === 2 ? "🥈 2등" : rank === 3 ? "🥉 3등" : `${rank}등`;
+        return `
+          <tr>
+            <td class="${cls}">${medal}</td>
+            <td style="font-weight:700;">${r.nickname}</td>
+            <td style="color:#cbd5e1;">${r.attempts}회</td>
+            <td style="color:#38bdf8; font-weight:700;">${r.timeText}</td>
+          </tr>
+        `;
+      }).join("");
+    });
+
+    window.submitMystery = async function () {
+      if (!currentUser) {
+        alert("먼저 우측 상단 [로그인]을 눌러 연맹 태그와 닉네임을 입력해 주세요!");
+        openLoginModal();
+        return;
+      }
+
+      const now = Date.now();
+      const fb = document.getElementById("mysteryFeedback");
+      if (now < cooldownUntil) {
+        const left = Math.ceil((cooldownUntil - now) / 1000);
+        fb.style.color = "#facc15";
+        fb.textContent = `⏳ 무작위 찍기 방지 대기 중입니다. ${left}초 뒤에 다시 제출해 주세요.`;
+        return;
+      }
+
+      const suspect = document.getElementById("susSelect").value;
+      const evidence = document.getElementById("evidSelect").value;
+      const code = document.getElementById("codeInput").value.trim();
+
+      if (!suspect || !evidence || !code) {
+        fb.style.color = "#f87171";
+        fb.textContent = "진범, 결정적 증거, 금고 코드 4자리를 모두 입력해 주세요!";
+        return;
+      }
+
+      attemptCount++;
+      const timeText = formatTimeHMS(new Date(now));
+      const isCorrect = (suspect === "엘레나" && evidence === "약품 냉장고 로그" && code === "2338");
+
+      // 로그 기록
+      addDoc(collection(db, "mystery_logs"), {
+        nickname: currentUser, suspect, evidence, code, isCorrect, timeText, createdAt: now
+      }).catch(() => {});
+
+      if (!isCorrect) {
+        cooldownUntil = Date.now() + 30000;
+        fb.style.color = "#f87171";
+        fb.textContent = `❌ 추리가 틀렸습니다! (${attemptCount}회 시도) 단서를 다시 대조해 보세요. (30초 후 재도전 가능)`;
+        return;
+      }
+
+      // 정답 해결!
+      document.getElementById("deductionFormArea").style.display = "none";
+      document.getElementById("mysterySolvedBox").style.display = "block";
+      document.getElementById("mysterySolvedUser").textContent = `${currentUser} 탐정님, ${attemptCount}번의 시도 만에 진범 '엘레나'와 트릭을 완벽히 밝혀냈습니다!`;
+
+      if (!isTestUser(currentUser)) {
+        try {
+          const winRef = doc(db, "mystery_winners", currentUser);
+          const snap = await getDoc(winRef);
+          if (!snap.exists()) {
+            await setDoc(winRef, {
+              nickname: currentUser,
+              attempts: attemptCount,
+              solvedAtMs: now,
+              timeText
+            });
+          }
+        } catch (e) {}
+      }
+    };
+
+    // 모달
     window.openLoginModal = function () {
       document.getElementById("nicknameInput").value = currentUser;
       document.getElementById("loginModal").classList.add("show");
