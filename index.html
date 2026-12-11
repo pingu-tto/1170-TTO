@@ -7,10 +7,10 @@
   <link rel="icon" href="data:," />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
-    body { background-color: #0b0f19; color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; }
+    body { background-color: #090d16; color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; }
     
     header {
-      background: #151c2c; border-bottom: 1px solid #2a364f;
+      background: #131a29; border-bottom: 1px solid #263147;
       padding: 12px 20px; display: flex; justify-content: space-between; align-items: center;
       position: sticky; top: 0; z-index: 100;
     }
@@ -28,24 +28,24 @@
     }
 
     .tab-bar {
-      background: #111827; border-bottom: 1px solid #2a364f;
+      background: #0f1522; border-bottom: 1px solid #263147;
       display: flex; justify-content: center; gap: 8px; padding: 10px 16px;
     }
     .tab-btn {
       flex: 1; max-width: 260px; padding: 11px 14px; border-radius: 10px;
-      border: 1px solid #2a364f; background: #1e293b; color: #94a3b8;
+      border: 1px solid #263147; background: #1a2336; color: #94a3b8;
       font-size: 14px; font-weight: 800; cursor: pointer; transition: 0.2s;
     }
     .tab-btn:hover { color: #fff; border-color: #475569; }
     .tab-btn.active { background: #0284c7; color: #fff; border-color: #38bdf8; box-shadow: 0 2px 12px rgba(2, 132, 199, 0.4); }
 
-    main { flex: 1; padding: 20px 14px; max-width: 920px; margin: 0 auto; width: 100%; }
+    main { flex: 1; padding: 18px 14px; max-width: 960px; margin: 0 auto; width: 100%; }
     .tab-section { display: none; }
     .tab-section.active { display: block; }
 
     .card {
-      background: #151c2c; border: 1px solid #2a364f; border-radius: 16px;
-      padding: 20px; margin-bottom: 20px; box-shadow: 0 8px 28px rgba(0,0,0,0.4);
+      background: #131a29; border: 1px solid #263147; border-radius: 16px;
+      padding: 20px; margin-bottom: 20px; box-shadow: 0 8px 28px rgba(0,0,0,0.45);
     }
     .card h2 { font-size: 19px; margin-bottom: 10px; color: #38bdf8; }
     .card p { color: #cbd5e1; line-height: 1.65; font-size: 14px; }
@@ -125,133 +125,252 @@
     .summary-item .s-val { font-size: 16px; font-weight: 800; color: #fff; margin: 4px 0; }
     .summary-item .s-pts { font-size: 13px; font-weight: 700; color: #4ade80; }
 
-    /* ================= 탭 2: 실사 방탈출 포인트 앤 클릭 ================= */
+    /* ================= 탭 2: 순수 실사 탐색 방탈출 ================= */
     .case-brief {
-      background: linear-gradient(135deg, rgba(30, 27, 75, 0.9), rgba(15, 23, 42, 0.95));
-      border: 1px solid #3730a3; border-radius: 14px; padding: 16px; margin-bottom: 16px;
+      background: linear-gradient(135deg, #171c2e, #0d121d);
+      border: 1px solid #2e3b59; border-radius: 14px; padding: 16px; margin-bottom: 14px;
     }
     .case-tag {
       display: inline-block; background: #dc2626; color: #fff; font-size: 11px;
-      font-weight: 800; padding: 3px 9px; border-radius: 6px; margin-bottom: 6px; letter-spacing: 0.5px;
+      font-weight: 800; padding: 3px 9px; border-radius: 6px; margin-bottom: 6px;
     }
 
-    /* 실사 이미지 컨테이너 & 핀 마커 */
-    .photo-stage {
-      position: relative; width: 100%; border-radius: 14px; overflow: hidden;
-      border: 2px solid #334155; box-shadow: 0 12px 35px rgba(0,0,0,0.65);
-      margin-bottom: 14px; background: #090d16;
+    /* 자막 없는 실사 사진 뷰포트 */
+    .room-viewport {
+      position: relative; width: 100%; border-radius: 12px; overflow: hidden;
+      border: 2px solid #2b364d; box-shadow: 0 14px 40px rgba(0,0,0,0.75);
+      background: #05070c; user-select: none;
     }
-    .photo-stage img {
-      width: 100%; height: auto; display: block;
-    }
-
-    .pin-marker {
-      position: absolute; transform: translate(-50%, -50%);
-      background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(4px);
-      border: 2px solid #38bdf8; color: #f8fafc;
-      border-radius: 99px; padding: 5px 11px;
-      font-size: 12px; font-weight: 800; cursor: pointer;
-      display: flex; align-items: center; gap: 5px;
-      box-shadow: 0 0 15px rgba(56, 189, 248, 0.65);
-      transition: transform 0.18s, background-color 0.18s, border-color 0.18s;
-      white-space: nowrap; z-index: 10;
-    }
-    .pin-marker::before {
-      content: ""; width: 8px; height: 8px; border-radius: 50%;
-      background: #38bdf8; display: inline-block;
-      animation: pinPulse 1.6s infinite;
-    }
-    .pin-marker:hover {
-      transform: translate(-50%, -50%) scale(1.12);
-      background: #0284c7; border-color: #fff; z-index: 20;
-    }
-    .pin-marker.checked {
-      border-color: #10b981; box-shadow: 0 0 12px rgba(16, 185, 129, 0.5);
-    }
-    .pin-marker.checked::before {
-      background: #10b981; animation: none;
-    }
-    .pin-marker.safe-pin {
-      border-color: #facc15; color: #facc15;
-      box-shadow: 0 0 18px rgba(250, 204, 21, 0.75);
-    }
-    .pin-marker.safe-pin::before {
-      background: #facc15;
-    }
-    @keyframes pinPulse {
-      0% { transform: scale(0.95); opacity: 1; }
-      50% { transform: scale(1.5); opacity: 0.4; }
-      100% { transform: scale(0.95); opacity: 1; }
-    }
-    @media (max-width: 600px) {
-      .pin-marker { padding: 4px 8px; font-size: 10.5px; }
+    .room-viewport img {
+      width: 100%; height: auto; display: block; pointer-events: none;
     }
 
-    .clue-tracker { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-    .tracker-chip {
-      font-size: 11.5px; padding: 5px 10px; border-radius: 8px;
-      background: #0f172a; border: 1px solid #334155; color: #64748b; font-weight: 700; cursor: pointer;
+    /* 투명 사물 클릭 영역 (자막 없음, 호버 시 미세 윤곽만 반응) */
+    .item-zone {
+      position: absolute;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      border-radius: 10px;
+      transition: box-shadow 0.2s, background-color 0.2s;
+      -webkit-tap-highlight-color: rgba(56, 189, 248, 0.15);
     }
-    .tracker-chip.found { border-color: #10b981; color: #6ee7b7; background: rgba(16, 185, 129, 0.12); }
+    .item-zone:hover {
+      background: rgba(255, 255, 255, 0.04);
+      box-shadow: inset 0 0 14px rgba(56, 189, 248, 0.25);
+    }
 
-    /* 증거 팝업 모달 (현실감 있는 테마별 UI) */
-    .evidence-modal {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.84);
-      display: none; justify-content: center; align-items: center; z-index: 250; padding: 14px;
+    /* 하단 현장 토스트 메시지 (일반 소품 클릭 시) */
+    .scene-toast {
+      position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
+      background: rgba(10, 15, 26, 0.92); border: 1px solid #475569;
+      color: #e2e8f0; padding: 9px 18px; border-radius: 99px;
+      font-size: 13px; font-weight: 600; white-space: nowrap;
+      opacity: 0; pointer-events: none; transition: opacity 0.25s; z-index: 30;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.6);
     }
-    .evidence-modal.show { display: flex; animation: popIn 0.18s ease-out; }
-    @keyframes popIn { from { transform: scale(0.93); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .scene-toast.show { opacity: 1; }
 
-    .evidence-card {
-      background: #1e293b; border: 2px solid #38bdf8; border-radius: 18px;
-      width: 100%; max-width: 540px; max-height: 86vh; display: flex; flex-direction: column;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.8); overflow: hidden;
+    .status-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 12px; padding: 10px 14px; background: #0c111d;
+      border: 1px solid #232e45; border-radius: 10px; font-size: 12.5px; color: #94a3b8;
     }
-    .ev-header {
-      background: #0f172a; padding: 14px 18px; border-bottom: 1px solid #334155;
+
+    /* ================= 오브젝트별 리얼 클로즈업 모달 ================= */
+    .obj-overlay {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.86);
+      backdrop-filter: blur(5px);
+      display: none; justify-content: center; align-items: center; z-index: 250; padding: 16px;
+    }
+    .obj-overlay.show { display: flex; animation: zoomIn 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+    @keyframes zoomIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+    .close-x {
+      position: absolute; top: 14px; right: 16px;
+      background: rgba(30, 41, 59, 0.9); color: #f8fafc; border: 1px solid #475569;
+      width: 34px; height: 34px; border-radius: 50%; font-size: 16px; font-weight: 800;
+      cursor: pointer; z-index: 20; display: flex; align-items: center; justify-content: center;
+    }
+    .close-x:hover { background: #ef4444; border-color: #ef4444; }
+
+    /* 1. 실제 스마트폰 UI */
+    .real-phone {
+      position: relative; width: 100%; max-width: 370px;
+      background: #0b0f17; border: 6px solid #2b3344; border-radius: 38px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.9), inset 0 0 0 2px #111827;
+      overflow: hidden; display: flex; flex-direction: column; max-height: 85vh;
+    }
+    .phone-notch {
+      width: 120px; height: 22px; background: #000; border-radius: 0 0 14px 14px;
+      margin: 0 auto;
+    }
+    .phone-status {
+      display: flex; justify-content: space-between; padding: 4px 20px 8px;
+      font-size: 11px; color: #94a3b8; font-weight: 700;
+    }
+    .phone-app-bar {
+      background: #161f30; padding: 12px 16px; border-bottom: 1px solid #263248;
       display: flex; justify-content: space-between; align-items: center;
     }
-    .ev-header h3 { font-size: 15.5px; color: #38bdf8; font-weight: 800; }
-    .ev-close {
-      background: #334155; color: #fff; border: none; width: 30px; height: 30px;
-      border-radius: 50%; font-size: 15px; font-weight: 800; cursor: pointer;
+    .phone-screen {
+      background: #1b263b; padding: 16px 14px; overflow-y: auto; flex: 1;
+      display: flex; flex-direction: column; gap: 12px;
     }
-    .ev-body { padding: 18px; overflow-y: auto; font-size: 13.5px; line-height: 1.7; color: #e2e8f0; }
+    .kakao-date {
+      align-self: center; background: rgba(0,0,0,0.35); color: #cbd5e1;
+      font-size: 11px; padding: 3px 10px; border-radius: 99px;
+    }
+    .kakao-row { display: flex; flex-direction: column; max-width: 84%; }
+    .kakao-row.left { align-self: flex-start; }
+    .kakao-row.right { align-self: flex-end; align-items: flex-end; }
+    .kakao-name { font-size: 11px; color: #cbd5e1; margin-bottom: 4px; font-weight: 600; }
+    .kakao-bubble {
+      padding: 10px 13px; border-radius: 14px; font-size: 13px; line-height: 1.55;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .kakao-row.left .kakao-bubble { background: #ffffff; color: #0f172a; border-top-left-radius: 3px; }
+    .kakao-row.right .kakao-bubble { background: #fde047; color: #0f172a; border-top-right-radius: 3px; font-weight: 500; }
+    .kakao-time { font-size: 10px; color: #94a3b8; margin-top: 3px; }
+    .phone-home-bar {
+      height: 22px; background: #0b0f17; display: flex; justify-content: center; align-items: center;
+    }
+    .phone-home-bar span { width: 110px; height: 4px; background: #475569; border-radius: 99px; }
 
-    /* 터미널 / 서류 / 메신저 UI */
-    .terminal-screen {
-      background: #050a0e; border: 1px solid #10b981; border-radius: 10px; padding: 14px;
-      font-family: 'Courier New', monospace; color: #34d399; font-size: 12.5px;
+    /* 2. 실제 듀얼 보안 모니터 UI */
+    .real-monitor {
+      position: relative; width: 100%; max-width: 620px;
+      background: #181c24; border: 12px solid #262c3a; border-bottom-width: 24px;
+      border-radius: 14px; box-shadow: 0 25px 65px rgba(0,0,0,0.92);
+      overflow: hidden; max-height: 85vh; display: flex; flex-direction: column;
     }
-    .terminal-line { margin-bottom: 7px; border-bottom: 1px dashed rgba(52, 211, 153, 0.2); padding-bottom: 5px; }
-    .paper-sheet {
-      background: #f8fafc; color: #1e293b; border-radius: 10px; padding: 16px;
-      box-shadow: inset 0 0 20px rgba(0,0,0,0.08); border-top: 6px solid #dc2626;
+    .monitor-led {
+      position: absolute; bottom: -16px; right: 24px; width: 8px; height: 8px;
+      border-radius: 50%; background: #22c55e; box-shadow: 0 0 8px #22c55e;
     }
-    .paper-stamp {
-      display: inline-block; border: 2px solid #dc2626; color: #dc2626;
+    .monitor-topbar {
+      background: #0c131d; padding: 10px 16px; border-bottom: 1px solid #1e3a5f;
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: monospace; font-size: 12px; color: #38bdf8;
+    }
+    .monitor-crt {
+      background: radial-gradient(circle at center, #0a192f 0%, #040914 100%);
+      padding: 18px; overflow-y: auto; font-family: 'Courier New', monospace;
+      color: #4ade80; font-size: 13px; line-height: 1.7;
+    }
+    .crt-row {
+      padding: 8px 10px; border-bottom: 1px solid rgba(74, 222, 128, 0.15);
+      background: rgba(16, 185, 129, 0.04); margin-bottom: 6px; border-radius: 4px;
+    }
+
+    /* 3. 인터랙티브 약품 캐비닛 (문 열림 애니메이션) */
+    .real-cabinet {
+      position: relative; width: 100%; max-width: 520px;
+      background: #d1d5db; border: 10px solid #9ca3af; border-radius: 12px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.9); overflow: hidden;
+      min-height: 390px; display: flex; flex-direction: column;
+    }
+    .cab-header {
+      background: #374151; color: #f8fafc; padding: 12px 16px; font-size: 14px;
+      font-weight: 800; display: flex; justify-content: space-between; align-items: center;
+    }
+    .cab-interior {
+      position: relative; flex: 1; background: #1e293b; padding: 18px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    /* 닫힌 캐비닛 유리문 커버 */
+    .cab-doors {
+      position: absolute; inset: 0; display: flex; z-index: 15;
+      cursor: pointer; transition: opacity 0.45s ease;
+    }
+    .cab-doors.opened { opacity: 0; pointer-events: none; }
+    .cab-door-half {
+      flex: 1; background: linear-gradient(135deg, rgba(203, 213, 225, 0.85), rgba(148, 163, 184, 0.9));
+      border: 3px solid #64748b; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; color: #0f172a;
+      transition: transform 0.5s ease;
+    }
+    .cab-doors.opened .cab-door-half.left { transform: translateX(-100%); }
+    .cab-doors.opened .cab-door-half.right { transform: translateX(100%); }
+    .shelf-row {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+      border-bottom: 6px solid #475569; padding-bottom: 12px; margin-bottom: 14px;
+    }
+    .med-bottle {
+      background: #0f172a; border: 1px solid #334155; border-radius: 8px;
+      padding: 10px 8px; text-align: center;
+    }
+    .med-bottle.danger { border-color: #ef4444; background: rgba(127, 29, 29, 0.35); }
+    .med-cap { width: 24px; height: 7px; background: #94a3b8; margin: 0 auto 4px; border-radius: 2px; }
+    .med-bottle.danger .med-cap { background: #ef4444; }
+    .med-label { font-size: 11.5px; font-weight: 800; color: #f8fafc; }
+    .med-sub { font-size: 10px; color: #94a3b8; margin-top: 3px; }
+
+    /* 4. 서류 바인더 & 감식 보고서 */
+    .real-dossier {
+      position: relative; width: 100%; max-width: 560px;
+      background: #e7dcc8; color: #1c1917; border-radius: 8px 16px 16px 8px;
+      border-left: 16px solid #78350f; box-shadow: 0 25px 60px rgba(0,0,0,0.9);
+      overflow: hidden; max-height: 85vh; display: flex; flex-direction: column;
+    }
+    .dossier-tabs {
+      display: flex; background: #d6c7ae; border-bottom: 1px solid #b8a586; padding: 8px 12px 0; gap: 6px;
+    }
+    .d-tab {
+      padding: 8px 12px; border-radius: 8px 8px 0 0; border: 1px solid #b8a586;
+      border-bottom: none; background: #cbb99c; color: #44403c;
+      font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .d-tab.active { background: #faf6ee; color: #0f172a; }
+    .dossier-page {
+      background: #faf6ee; padding: 20px; overflow-y: auto; line-height: 1.75; font-size: 13.5px;
+    }
+    .stamp-box {
+      display: inline-block; border: 2px solid #b91c1c; color: #b91c1c;
       font-weight: 900; font-size: 11px; padding: 2px 8px; border-radius: 4px;
-      transform: rotate(-3deg); margin-bottom: 8px;
-    }
-    .phone-ui {
-      background: #111827; border: 3px solid #374151; border-radius: 22px; padding: 14px;
-    }
-    .msg-item { background: #1f2937; padding: 10px 12px; border-radius: 12px; margin-bottom: 10px; font-size: 13px; }
-    .msg-item.sent { background: #0369a1; color: #fff; }
-    .msg-meta { font-size: 11px; opacity: 0.75; font-weight: 700; margin-bottom: 3px; }
-    .sticky-note {
-      background: #fef08a; color: #1e293b; padding: 14px; border-radius: 4px 4px 18px 4px;
-      box-shadow: 3px 4px 10px rgba(0,0,0,0.3); margin-top: 12px; font-size: 13px;
+      transform: rotate(-2deg); margin-bottom: 10px;
     }
 
-    /* 금고 폼 */
-    .form-group { margin-bottom: 13px; }
-    .form-group label { display: block; font-size: 12.5px; font-weight: 700; color: #94a3b8; margin-bottom: 5px; }
-    .form-select, .form-input {
-      width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid #475569;
-      background: #0f172a; color: #fff; font-size: 14px; outline: none;
+    /* 5. 노란 포스트잇 클로즈업 */
+    .real-postit {
+      position: relative; width: 100%; max-width: 360px;
+      background: linear-gradient(160deg, #fef08a 0%, #fde047 100%);
+      color: #1e293b; padding: 28px 24px; border-radius: 4px 4px 28px 4px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.85); transform: rotate(-1.5deg);
+      font-size: 14.5px; line-height: 1.75;
     }
-    .deduction-msg { margin-top: 10px; font-size: 13.5px; font-weight: 700; text-align: center; min-height: 20px; }
+    .postit-tape {
+      width: 90px; height: 22px; background: rgba(255,255,255,0.45);
+      position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+    }
+
+    /* 6. 실제 강철 금고 키패드 UI */
+    .real-safe {
+      position: relative; width: 100%; max-width: 440px;
+      background: linear-gradient(145deg, #27303f, #161c26);
+      border: 8px solid #3f4b5e; border-radius: 18px;
+      padding: 22px; box-shadow: 0 28px 70px rgba(0,0,0,0.95);
+      max-height: 90vh; overflow-y: auto;
+    }
+    .safe-lcd {
+      background: #06140e; border: 3px solid #1f2937; border-radius: 10px;
+      padding: 12px; text-align: center; font-family: 'Courier New', monospace;
+      font-size: 28px; font-weight: 900; letter-spacing: 8px; color: #10b981;
+      text-shadow: 0 0 10px rgba(16, 185, 129, 0.6); margin-bottom: 12px;
+    }
+    .keypad-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px;
+    }
+    .key-btn {
+      background: #1e293b; border: 1px solid #475569; color: #f8fafc;
+      padding: 12px 0; border-radius: 8px; font-size: 17px; font-weight: 800;
+      cursor: pointer; box-shadow: 0 3px 0 #0f172a;
+    }
+    .key-btn:active { transform: translateY(2px); box-shadow: none; }
+    .safe-select {
+      width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #475569;
+      background: #0f172a; color: #f8fafc; font-size: 13.5px; margin-bottom: 10px;
+    }
 
     /* 랭킹 테이블 */
     .rank-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
@@ -306,7 +425,7 @@
     </div>
 
     <!-- ========================================================== -->
-    <!-- 탭 1: 피지컬 3종 올림픽                                       -->
+    <!-- 탭 1: 피지컬 3종 올림픽 (기존 랭킹·데이터 100% 유지)             -->
     <!-- ========================================================== -->
     <section id="sec-olympics" class="tab-section active no-select">
       <div class="card">
@@ -434,74 +553,66 @@
     </section>
 
     <!-- ========================================================== -->
-    <!-- 탭 2: 실사 방탈출 포인트 앤 클릭 추리게임                    -->
+    <!-- 탭 2: 순수 실사 탐색 방탈출 (자막 없이 사물 직접 클릭)         -->
     <!-- ========================================================== -->
     <section id="sec-mystery" class="tab-section">
       <div class="card">
         <div class="case-brief">
-          <span class="case-tag">CRIME SCENE · 밀실 독살 수사</span>
-          <h2 style="color:#f8fafc; margin-bottom:6px;">🕵️‍♂️ 제7구역 사령실 밀실 독살 사건</h2>
+          <span class="case-tag">CASE #01 · 지하 사령실 밀실 독살 사건</span>
+          <h2 style="color:#f8fafc; margin-bottom:6px;">🕵️‍♂️ 사건 현장 정밀 수색</h2>
           <p style="font-size:13px; color:#cbd5e1;">
-            어젯밤 <strong>23:55</strong>, 외부 복도 CCTV에 아무도 찍히지 않은 밀실 사령실에서 부사령관 '카일'이 독살당했다.<br>
-            아래 <strong>현장 사진 속 반짝이는 핀(사물)을 직접 클릭</strong>해 단서 팝업을 조사한 뒤, 우측 벽면 <strong>강철 금고</strong>를 열어 사건을 해결하라!
+            어젯밤 <strong>23:55</strong>, 외부 복도 CCTV에 아무도 찍히지 않은 밀실 사령실에서 부사령관 '카일'이 독살된 채 발견되었다.<br>
+            아래 <strong>현장 사진 속 사물들을 직접 클릭해 조사</strong>하고 단서를 조합해, 우측 벽면의 <strong>강철 금고</strong>를 열어 사건을 종결하라!
           </p>
         </div>
 
-        <!-- 실사 사진 + 좌표 핫스팟 핀 -->
-        <div class="photo-stage">
-          <img src="room.png" alt="제7구역 지하 사령실 사건 현장" />
+        <!-- 자막/핀 없는 순수 실사 사진 + 투명 핫스팟 영역 -->
+        <div class="room-viewport">
+          <img src="room.png" alt="제7구역 지하 사령실 현장" />
 
-          <!-- 1. 좌측 상단 관제 모니터 (무전 & 서버 기록) -->
-          <button class="pin-marker" id="pin-1" style="left: 16%; top: 38%;" onclick="inspectObject(1)">
-            📡 관제 모니터
-          </button>
+          <!-- 1. 좌측 벽면 관제 모니터 6대 -->
+          <button class="item-zone" style="left: 0%; top: 24%; width: 30%; height: 29%;" onclick="openObj('monitor')" aria-label="관제 모니터"></button>
 
-          <!-- 2. 중앙 좌측 벽면 차트/상황판 (IoT 온도·출입 로그) -->
-          <button class="pin-marker" id="pin-0" style="left: 44%; top: 41%;" onclick="inspectObject(0)">
-            🖥️ 상황판 로그
-          </button>
+          <!-- 2. 중앙 벽면 전술 상황판 & 브리핑 문서 -->
+          <button class="item-zone" style="left: 39%; top: 29%; width: 15%; height: 24%;" onclick="openObj('board')" aria-label="벽면 상황판"></button>
 
-          <!-- 3. 중앙 우측 벽면 유리 약품장 (의무실·창고 보안 로그) -->
-          <button class="pin-marker" id="pin-2" style="left: 63%; top: 38%;" onclick="inspectObject(2)">
-            💉 약품 캐비닛
-          </button>
+          <!-- 3. 중앙 우측 벽면 유리 약품 캐비닛 -->
+          <button class="item-zone" style="left: 58%; top: 24%; width: 13.5%; height: 24%;" onclick="openObj('cabinet')" aria-label="약품 캐비닛"></button>
 
-          <!-- 4. 우측 벽면 강철 금고 (정답 제출) -->
-          <button class="pin-marker safe-pin" style="left: 84%; top: 46%;" onclick="openSafeModal()">
-            🔐 강철 금고
-          </button>
+          <!-- 4. 우측 벽면 대형 강철 금고 -->
+          <button class="item-zone" style="left: 78.5%; top: 24%; width: 15%; height: 35%;" onclick="openObj('safe')" aria-label="강철 금고"></button>
 
-          <!-- 5. 책상 위 흰 머그잔 (머그잔 & 부검 소견서) -->
-          <button class="pin-marker" id="pin-4" style="left: 36%; top: 64%;" onclick="inspectObject(4)">
-            ☕ 커피 머그잔
-          </button>
+          <!-- 5. 책상 위 흰색 커피 머그잔 -->
+          <button class="item-zone" style="left: 33%; top: 58%; width: 6.5%; height: 12%;" onclick="openObj('mug')" aria-label="커피 머그잔"></button>
 
-          <!-- 6. 책상 위 스마트폰 & 노란 메모지 -->
-          <button class="pin-marker" id="pin-5" style="left: 47%; top: 75%;" onclick="inspectObject(5)">
-            📱 스마트폰·메모
-          </button>
+          <!-- 6. 책상 위 스마트폰 -->
+          <button class="item-zone" style="left: 39.5%; top: 68%; width: 8.5%; height: 7%;" onclick="openObj('phone')" aria-label="스마트폰"></button>
 
-          <!-- 7. 책상 오른쪽 서류철 (용의자 4인 진술서) -->
-          <button class="pin-marker" id="pin-3" style="left: 62%; top: 74%;" onclick="inspectObject(3)">
-            🗣️ 용의자 서류철
-          </button>
+          <!-- 7. 책상 위 노란 포스트잇 메모 -->
+          <button class="item-zone" style="left: 47.5%; top: 70%; width: 7%; height: 7.5%;" onclick="openObj('postit')" aria-label="노란 메모지"></button>
+
+          <!-- 8. 책상 오른쪽 서류철 더미 -->
+          <button class="item-zone" style="left: 55%; top: 66%; width: 20%; height: 14%;" onclick="openObj('dossier')" aria-label="서류철"></button>
+
+          <!-- 연출용 일반 사물 1: 책상 스탠드 램프 -->
+          <button class="item-zone" style="left: 23%; top: 38%; width: 12%; height: 28%;" onclick="showSceneToast('💡 책상 스탠드: 전구가 따뜻하게 켜져 있을 뿐 특이사항은 없다.')" aria-label="스탠드"></button>
+
+          <!-- 연출용 일반 사물 2: 좌측 바닥 군용 더플백 -->
+          <button class="item-zone" style="left: 0%; top: 73%; width: 8%; height: 15%;" onclick="showSceneToast('🎒 군용 더플백: 피해자의 여분 야전복이 들어있다.')" aria-label="더플백"></button>
+
+          <!-- 연출용 일반 사물 3: 우측 바닥 탄약통 -->
+          <button class="item-zone" style="left: 92%; top: 73%; width: 8%; height: 16%;" onclick="showSceneToast('📦 철제 보관함: 비어있는 예비 통신 배터리 케이스다.')" aria-label="보관함"></button>
+
+          <div class="scene-toast" id="sceneToast"></div>
         </div>
 
-        <!-- 수집된 단서 진행바 -->
-        <div style="font-size:12px; color:#94a3b8; margin-bottom:6px;">
-          🔍 현장 증거 수집 현황 (<span id="foundCount">0</span> / 6개 확인) — 배지를 눌러도 다시 열 수 있습니다
-        </div>
-        <div class="clue-tracker">
-          <span class="tracker-chip" id="tchip-1" onclick="inspectObject(1)">📡 관제 모니터</span>
-          <span class="tracker-chip" id="tchip-0" onclick="inspectObject(0)">🖥️ 상황판 로그</span>
-          <span class="tracker-chip" id="tchip-2" onclick="inspectObject(2)">💉 약품 캐비닛</span>
-          <span class="tracker-chip" id="tchip-4" onclick="inspectObject(4)">☕ 커피 머그잔</span>
-          <span class="tracker-chip" id="tchip-5" onclick="inspectObject(5)">📱 스마트폰·메모</span>
-          <span class="tracker-chip" id="tchip-3" onclick="inspectObject(3)">🗣️ 용의자 서류철</span>
+        <div class="status-bar">
+          <span>🔎 발견한 핵심 단서: <strong style="color:#38bdf8;" id="foundCount">0</strong> / 7개</span>
+          <span>💡 사물 위를 직접 눌러 확대 조사하세요</span>
         </div>
 
         <!-- 사건 해결 완료 배너 -->
-        <div id="mysterySolvedBox" style="display:none; text-align:center; padding:22px 12px; background:#0f172a; border:1px solid #10b981; border-radius:14px; margin-top:14px;">
+        <div id="mysterySolvedBox" style="display:none; text-align:center; padding:22px 12px; background:#0f172a; border:1px solid #10b981; border-radius:14px; margin-top:16px;">
           <h3 style="font-size:23px; color:#4ade80; margin-bottom:8px;">🎉 사건 해결! 수고하셨습니다!! :)</h3>
           <p id="mysterySolvedUser" style="font-size:15px; color:#e2e8f0;"></p>
           <p style="font-size:13px; color:#94a3b8; margin-top:6px;">완벽한 추리였습니다! 아래 명예의 전당에서 선착순 등수를 확인하세요.</p>
@@ -529,60 +640,11 @@
     </section>
   </main>
 
-  <!-- 증거 자료 팝업 모달 -->
-  <div class="evidence-modal" id="evidenceModal" onclick="if(event.target===this) closeEvidenceModal()">
-    <div class="evidence-card">
-      <div class="ev-header">
-        <h3 id="evModalTitle">증거 자료</h3>
-        <button class="ev-close" onclick="closeEvidenceModal()">✕</button>
-      </div>
-      <div class="ev-body" id="evModalBody"></div>
-    </div>
-  </div>
-
-  <!-- 최종 금고 열기 팝업 모달 -->
-  <div class="evidence-modal" id="safeModal" onclick="if(event.target===this) closeSafeModal()">
-    <div class="evidence-card" style="border-color:#facc15;">
-      <div class="ev-header">
-        <h3 style="color:#facc15;">🔐 사령실 기밀 금고 잠금장치</h3>
-        <button class="ev-close" onclick="closeSafeModal()">✕</button>
-      </div>
-      <div class="ev-body">
-        <p style="font-size:13px; color:#94a3b8; margin-bottom:14px;">
-          세 항목이 <strong>모두 일치</strong>해야 금고가 열립니다. (오답 시 30초간 잠금)
-        </p>
-
-        <div class="form-group">
-          <label>1. 진범 지목</label>
-          <select id="susSelect" class="form-select">
-            <option value="">-- 진범을 선택하세요 --</option>
-            <option value="세라">세라 (통신장교)</option>
-            <option value="마르코">마르코 (보급관)</option>
-            <option value="엘레나">엘레나 (의무관)</option>
-            <option value="빅터">빅터 (경비대장)</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label>2. 진범의 알리바이를 무너뜨린 결정적 증거</label>
-          <select id="evidSelect" class="form-select">
-            <option value="">-- 결정적 증거물을 선택하세요 --</option>
-            <option value="창고 전력 로그">지하 창고 전력 차단 로그</option>
-            <option value="약품 냉장고 로그">의무실 약품 냉장고 마스터키 출고 로그</option>
-            <option value="북문 초소 무전">북문 초소 정기 무전 교신 기록</option>
-            <option value="보안 서버 IP 기록">통신실 보안 서버 접속 IP 기록</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label>3. 금고 비밀번호 (숫자 4자리)</label>
-          <input type="text" id="codeInput" class="form-input" maxlength="4" placeholder="노란 메모지 규칙대로 숫자 4자리 입력" />
-        </div>
-
-        <button class="btn-primary" style="background:#eab308; color:#0f172a;" onclick="submitMystery()">⚖️ 금고 잠금 해제하기</button>
-        <div class="deduction-msg" id="mysteryFeedback"></div>
-      </div>
-    </div>
+  <!-- ========================================================== -->
+  <!-- 실사 사물 클로즈업 오버레이 모달들                           -->
+  <!-- ========================================================== -->
+  <div class="obj-overlay" id="objOverlay" onclick="if(event.target===this) closeObj()">
+    <div id="objModalContent" style="width:100%; display:flex; justify-content:center; align-items:center;"></div>
   </div>
 
   <!-- 로그인 모달 -->
@@ -913,132 +975,342 @@
     };
 
     /* ========================================================== */
-    /* 탭 2: 실사 방탈출 증거 데이터 (테마별 리얼 UI)               */
+    /* 탭 2: 사물별 리얼 클로즈업 인터페이스 & 추리 로직            */
     /* ========================================================== */
-    const sceneObjects = [
-      {
-        title: "🖥️ 사령실 상황판 IoT 환경·출입 로그",
-        html: `
-          <div class="terminal-screen">
-            <div style="color:#94a3b8; margin-bottom:8px;">// COMMAND_ROOM_IOT_SENSOR_v4.2</div>
-            <div class="terminal-line">[22:50:12] DOOR_LOCK: 사령실 출입문 잠금 (부사령관 카일 입실)</div>
-            <div class="terminal-line">[23:10:00] ENV_CHECK: 실내 온도 23.5℃ / 습도 45% (정상)</div>
-            <div class="terminal-line" style="color:#facc15;">[23:41:08] APPLIANCE: 사령실 에스프레소 머신 작동 (1잔 추출)</div>
-            <div class="terminal-line" style="color:#f87171;">[23:42:19] DOOR_ALERT: 출입문 개폐 감지 (4초 후 닫힘) → 실내 온도 21.8℃ 급락</div>
-            <div class="terminal-line">[23:55:04] OVERRIDE: 야간 순찰병 마스터키 강제 개방 (시신 발견)</div>
-          </div>
-          <p style="font-size:12.5px; color:#facc15; margin-top:10px;">
-            ※ 감식 메모: 사령실 복도 외곽 CCTV에는 23:00 이후 아무도 찍히지 않았으나, <strong>의무실 및 보급 창고와 연결된 지하 비상 통로(사각지대)</strong>는 CCTV가 없음.
-          </p>
-        `
-      },
-      {
-        title: "📡 좌측 관제 모니터 — 기지 무전 & 서버 기록",
-        html: `
-          <div class="terminal-screen">
-            <div style="color:#94a3b8; margin-bottom:8px;">// BASE_COMMS_&_SERVER_AUDIT</div>
-            <div class="terminal-line">[23:40:00] RADIO_CH1: 북문 초소 정기 교신 "북문 이상 무." (성문 일치: 경비대장 빅터)</div>
-            <div class="terminal-line">[23:45:18] SYS_BACKUP: 2층 통신실 콘솔 보안 백업 실행 (ID: SERA-01 / 홍채 인증 완료)</div>
-            <div class="terminal-line" style="color:#fbbf24;">[23:48:02] HEAT_WARN: 지하 1층 보급 창고 소각로 온도 일시 상승 (종이 소각 흔적)</div>
-          </div>
-          <p style="font-size:12.5px; color:#94a3b8; margin-top:10px;">
-            * 수사관 소견: 보급관 마르코는 어두운 창고에서 횡령 장부 사본을 몰래 태우느라 거짓 진술을 했으나, 사령실이나 의무실에 접근한 흔적은 전혀 없음.
-          </p>
-        `
-      },
-      {
-        title: "💉 벽면 약품 캐비닛 단말기 — 의무실 & 창고 보안 로그",
-        html: `
-          <div class="terminal-screen" style="border-color:#f43f5e;">
-            <div style="color:#fda4af; font-weight:bold; margin-bottom:6px;">[1층 의무실 1급 통제 약품 냉장고 개폐 로그]</div>
-            <div class="terminal-line">[18:20:11] OUT: 진통제 2앰플 (인증: 엘레나 마스터키)</div>
-            <div class="terminal-line" style="color:#f87171; font-weight:bold;">[23:38:05] OUT: 석시닐콜린 1바이알 (인증: 엘레나 마스터키)</div>
-            <div style="color:#94a3b8; font-size:11px; margin-bottom:12px;">* 생체 지문 + 마스터키 이중 인증 방식 (복제 불가)</div>
+    const foundItems = new Set();
+    let toastTimer = null;
 
-            <div style="color:#38bdf8; font-weight:bold; margin-bottom:6px;">[지하 1층 보급 창고 전력 & 출입 로그]</div>
-            <div class="terminal-line">[23:24:50] ENTER: 보급 창고 출입문 열림 (인증: 보급관 마르코)</div>
-            <div class="terminal-line" style="color:#fbbf24;">[23:35:14] POWER_OFF: 창고 내부 조명 및 전력 전체 차단 (소등)</div>
-            <div class="terminal-line">[23:52:40] EXIT: 보급 창고 출입문 닫힘 (퇴실)</div>
-          </div>
-        `
-      },
-      {
-        title: "🗣️ 책상 위 기밀 서류철 — 용의자 4인 1차 심문 진술서",
-        html: `
-          <div class="paper-sheet">
-            <span class="paper-stamp">TOP SECRET // 심문 기록</span>
-            <p style="margin-bottom:10px;"><strong>1. 세라 (통신장교 / 2층 통신실):</strong><br>"23:00부터 자정까지 2층 통신실에서 연맹 암호 주파수를 점검했고, 23:45에는 보안 서버 백업도 직접 실행했어요. 사령실은 내려가지 않았습니다."</p>
-            <p style="margin-bottom:10px;"><strong>2. 마르코 (보급관 / 지하 창고):</strong><br>"23:25에 지하 보급 창고로 내려가서 자정까지 혼자 군량미 재고 실사를 했습니다. 요즘 수량이 안 맞아서 야근을 했어요. 사령실엔 안 갔습니다!"</p>
-            <p style="margin-bottom:10px;"><strong>3. 엘레나 (의무관 / 1층 의무실):</strong><br>"23:15에 회진을 마치고 의무실 당직실 침대에서 바로 잠들었습니다. 사이렌이 울릴 때까지 한 번도 안 깼고, 약품 냉장고 열쇠는 제 가운 주머니에 넣고 잡니다."</p>
-            <p><strong>4. 빅터 (경비대장 / 외곽 순찰):</strong><br>"23:10부터 자정까지 북문 외곽 성벽 순찰 중이었습니다. 사령실은 지하 중앙이라 제가 순찰하던 북문과는 정반대 위치입니다."</p>
-          </div>
-        `
-      },
-      {
-        title: "☕ 책상 위 커피 머그잔 — 부검 & 독극물 감식 보고서",
-        html: `
-          <div class="paper-sheet" style="border-top-color:#7e22ce;">
-            <span class="paper-stamp" style="border-color:#7e22ce; color:#7e22ce;">FORENSIC REPORT // 부검 소견</span>
-            <p style="margin-bottom:8px;"><strong>• 사망 추정 시각:</strong> 어젯밤 <strong>23:40 ~ 23:50</strong> 사이</p>
-            <p style="margin-bottom:8px;"><strong>• 직접 사인:</strong> 신경독성 근이완제 <strong>'석시닐콜린(Succinylcholine)'</strong> 과다 복용으로 인한 급성 호흡마비.</p>
-            <p style="margin-bottom:8px;"><strong>• 독성 소견:</strong> 액체에 희석해 섭취할 경우 <strong>복용 후 2~3분 이내</strong>에 즉각 전신 마비와 사망에 이름. 무색·무취의 <strong>1급 통제 의약품</strong>.</p>
-            <p><strong>• 현장 감식:</strong> 사령실 책상 위 따뜻한 에스프레소 머그잔에서 치사량의 독극물 반응 검출. 외부 창문은 안쪽에서 잠겨 있었음.</p>
-          </div>
-        `
-      },
-      {
-        title: "📱 피해자 카일의 스마트폰 & 책상 위 노란 포스트잇",
-        html: `
-          <div class="phone-ui">
-            <div style="text-align:center; font-size:11px; color:#94a3b8; margin-bottom:10px;">🔒 잠금 해제됨 · 부사령관 카일의 개인 단말기</div>
-            <div class="msg-item">
-              <div class="msg-meta">📦 보급관 마르코 · 23:12</div>
-              부사령관님, 창고에 빈 상자가 많아서 오늘 밤늦게까지 혼자 재고 정리 좀 하겠습니다.
-            </div>
-            <div class="msg-item sent">
-              <div class="msg-meta">나 (카일) → 👩‍⚕️ 의무관 엘레나 · 23:36</div>
-              엘레나 의무관, 자네가 어제 보고한 보급품 횡령 의심 장부 원본을 방금 사령실 금고에 넣었네. 피곤해서 커피 한 잔 내리고 자려는데, 아직 안 잤으면 잠깐 들러서 확인 사인 좀 해주겠나?
-            </div>
-          </div>
-          <div class="sticky-note">
-            <strong>📝 금고 비밀번호 규칙 메모</strong><br>
-            "기밀 금고 해제 코드는 매번 바뀐다. 이번 사건의 진실을 밝힌 자라면, <strong>범인이 통제 구역에서 흉기(독극물)를 꺼낸 정확한 시각(24시간제 숫자 4자리, 예: 0915)</strong>을 입력해 우측 벽면 강철 금고를 열어라."
-          </div>
-        `
-      }
-    ];
-
-    const foundSet = new Set();
-
-    window.inspectObject = function (idx) {
-      foundSet.add(idx);
-      const chip = document.getElementById(`tchip-${idx}`);
-      const pin = document.getElementById(`pin-${idx}`);
-      if (chip) chip.classList.add("found");
-      if (pin) pin.classList.add("checked");
-      document.getElementById("foundCount").textContent = foundSet.size;
-
-      const obj = sceneObjects[idx];
-      document.getElementById("evModalTitle").textContent = obj.title;
-      document.getElementById("evModalBody").innerHTML = obj.html;
-      document.getElementById("evidenceModal").classList.add("show");
+    window.showSceneToast = function (msg) {
+      const el = document.getElementById("sceneToast");
+      el.textContent = msg;
+      el.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
     };
 
-    window.closeEvidenceModal = function () {
-      document.getElementById("evidenceModal").classList.remove("show");
-    };
-
-    window.openSafeModal = function () {
-      document.getElementById("safeModal").classList.add("show");
-    };
-
-    window.closeSafeModal = function () {
-      document.getElementById("safeModal").classList.remove("show");
-    };
-
+    let safeCodeBuffer = "";
     let attemptCount = 0;
     let cooldownUntil = 0;
 
+    window.openObj = function (type) {
+      if (type !== "safe") {
+        foundItems.add(type);
+        document.getElementById("foundCount").textContent = foundItems.size;
+      }
+
+      const container = document.getElementById("objModalContent");
+
+      if (type === "phone") {
+        // 실제 스마트폰 화면 UI
+        container.innerHTML = `
+          <div class="real-phone">
+            <button class="close-x" onclick="closeObj()">✕</button>
+            <div class="phone-notch"></div>
+            <div class="phone-status">
+              <span>23:55</span>
+              <span>LTE 100% 🔋</span>
+            </div>
+            <div class="phone-app-bar">
+              <div>
+                <div style="font-size:14px; font-weight:800; color:#f8fafc;">보안 메신저 (잠금 해제됨)</div>
+                <div style="font-size:11px; color:#94a3b8;">부사령관 카일 개인 단말기</div>
+              </div>
+            </div>
+            <div class="phone-screen">
+              <div class="kakao-date">어젯밤 대화 내역</div>
+
+              <div class="kakao-row left">
+                <div class="kakao-name">📦 보급관 마르코</div>
+                <div class="kakao-bubble">부사령관님, 창고에 빈 상자가 너무 많아서 오늘 밤늦게까지 혼자 재고 정리 좀 하겠습니다.</div>
+                <div class="kakao-time">오후 11:12</div>
+              </div>
+
+              <div class="kakao-row right">
+                <div class="kakao-bubble">알겠네. 야근 수고하고 자정 전엔 복귀하게.</div>
+                <div class="kakao-time">오후 11:14</div>
+              </div>
+
+              <div class="kakao-row right">
+                <div class="kakao-bubble" style="border:2px solid #dc2626;">
+                  <strong>[수신: 👩‍⚕️ 의무관 엘레나]</strong><br>
+                  엘레나 의무관, 자네가 어제 보고한 보급품 횡령 의심 장부 원본을 방금 사령실 금고에 넣었네. 피곤해서 커피 한 잔 내리고 자려는데, 아직 안 잤으면 잠깐 들러서 확인 사인 좀 해주겠나?
+                </div>
+                <div class="kakao-time">오후 11:36 · 읽음</div>
+              </div>
+            </div>
+            <div class="phone-home-bar"><span></span></div>
+          </div>
+        `;
+      } else if (type === "monitor") {
+        // 실제 듀얼 관제 모니터 화면 UI
+        container.innerHTML = `
+          <div class="real-monitor">
+            <button class="close-x" onclick="closeObj()">✕</button>
+            <div class="monitor-topbar">
+              <span>● LIVE_MONITOR // 제7구역 중앙 관제 서버</span>
+              <span>SYS_TIME: 23:55:04</span>
+            </div>
+            <div class="monitor-crt">
+              <div style="color:#94a3b8; margin-bottom:10px;">&gt; 기지 무전 교신 및 서버 무결성 로그 출력 중...</div>
+              <div class="crt-row">
+                <span style="color:#38bdf8;">[23:40:00]</span> <strong>[무전 CH-1]</strong> 북문 외곽 초소 정기 보고: "북문 이상 무."<br>
+                <span style="font-size:11.5px; color:#94a3b8;">└ 음성 성문 분석 결과: 경비대장 빅터 (일치율 99.4%)</span>
+              </div>
+              <div class="crt-row">
+                <span style="color:#38bdf8;">[23:45:18]</span> <strong>[서버 콘솔]</strong> 2층 통신실 메인 서버 보안 백업 실행<br>
+                <span style="font-size:11.5px; color:#94a3b8;">└ 단말기 ID: SERA-01 / 통신장교 세라 생체 홍채 인증 통과</span>
+              </div>
+              <div class="crt-row" style="border-color:rgba(250,204,21,0.4);">
+                <span style="color:#facc15;">[23:48:02]</span> <strong>[열화상 센서]</strong> 지하 1층 보급 창고 소각로 온도 급상승<br>
+                <span style="font-size:11.5px; color:#fde047;">└ 감식 메모: 창고 내 종이 문서(횡령 장부 사본) 소각 흔적 발견. 사령실 접근 흔적 없음.</span>
+              </div>
+            </div>
+            <div class="monitor-led"></div>
+          </div>
+        `;
+      } else if (type === "cabinet") {
+        // 문이 열리는 약품 캐비닛 UI
+        container.innerHTML = `
+          <div class="real-cabinet">
+            <button class="close-x" onclick="closeObj()">✕</button>
+            <div class="cab-header">
+              <span>🏥 1층 의무실 연동 약품 보관함 (이중 보안)</span>
+            </div>
+            <div class="cab-interior">
+              <!-- 닫힌 유리문 (클릭하면 좌우로 열림) -->
+              <div class="cab-doors" id="cabDoors" onclick="this.classList.add('opened')">
+                <div class="cab-door-half left">
+                  <div style="font-size:28px;">🔒</div>
+                  <div style="font-size:12px; font-weight:800; margin-top:4px;">터치하여</div>
+                </div>
+                <div class="cab-door-half right">
+                  <div style="font-size:28px;">🚪</div>
+                  <div style="font-size:12px; font-weight:800; margin-top:4px;">캐비닛 열기</div>
+                </div>
+              </div>
+
+              <!-- 캐비닛 내부 약품 선반 -->
+              <div>
+                <div style="font-size:11.5px; color:#94a3b8; margin-bottom:8px;">[상단 선반 — 1급 통제 의약품 보관 구역]</div>
+                <div class="shelf-row">
+                  <div class="med-bottle">
+                    <div class="med-cap"></div>
+                    <div class="med-label">모르핀</div>
+                    <div class="med-sub">재고 정상 (10/10)</div>
+                  </div>
+                  <div class="med-bottle danger">
+                    <div class="med-cap"></div>
+                    <div class="med-label" style="color:#fca5a5;">석시닐콜린</div>
+                    <div class="med-sub" style="color:#f87171;">⚠️ 1바이알 출고됨</div>
+                  </div>
+                  <div class="med-bottle">
+                    <div class="med-cap"></div>
+                    <div class="med-label">에피네프린</div>
+                    <div class="med-sub">재고 정상 (8/8)</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 캐비닛 하단 전자 출고 로그 -->
+              <div style="background:#090d16; border:1px solid #334155; border-radius:8px; padding:12px; font-family:monospace; font-size:12px;">
+                <div style="color:#38bdf8; font-weight:bold; margin-bottom:6px;">[약품 냉장고 전자 출고 기록]</div>
+                <div style="color:#cbd5e1; margin-bottom:4px;">• 18:20:11 — 진통제 2앰플 (인증: 엘레나 마스터키)</div>
+                <div style="color:#f87171; font-weight:bold; margin-bottom:8px;">• 23:38:05 — 석시닐콜린 1바이알 (인증: 엘레나 마스터키)</div>
+                <div style="color:#94a3b8; font-size:11px; border-top:1px dashed #334155; padding-top:6px;">
+                  [참고: 지하 보급 창고 전력 로그]<br>
+                  23:24 마르코 입실 → <span style="color:#facc15;">23:35 창고 전체 조명/전력 차단(소등)</span> → 23:52 퇴실
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (type === "board") {
+        // 벽면 전술 상황판 UI
+        container.innerHTML = `
+          <div class="real-monitor" style="border-color:#475569;">
+            <button class="close-x" onclick="closeObj()">✕</button>
+            <div class="monitor-topbar" style="color:#facc15;">
+              <span>📊 사령실 내부 IoT 환경·출입 센서 기록</span>
+              <span>ROOM_07</span>
+            </div>
+            <div class="monitor-crt" style="color:#e2e8f0;">
+              <div class="crt-row">[22:50:12] 사령실 출입문 잠금 (부사령관 카일 단독 입실)</div>
+              <div class="crt-row">[23:10:00] 실내 온도 23.5℃ / 습도 45% (단열 상태 유지)</div>
+              <div class="crt-row" style="border-color:#38bdf8;">
+                <span style="color:#38bdf8; font-weight:bold;">[23:41:08] 사령실 내장 에스프레소 머신 작동 (1잔 추출 완료)</span>
+              </div>
+              <div class="crt-row" style="border-color:#ef4444;">
+                <span style="color:#f87171; font-weight:bold;">[23:42:19] 출입문 개폐 감지 (4초 후 닫힘) → 외부 냉기 유입으로 실내 온도 21.8℃ 급락</span>
+              </div>
+              <div class="crt-row">[23:55:04] 야간 순찰병 마스터키 강제 개방 (시신 발견)</div>
+              <p style="font-size:12px; color:#facc15; margin-top:10px;">
+                ※ 감식 메모: 사령실 복도 메인 CCTV에는 23:00 이후 아무도 찍히지 않았으나, <strong>의무실·창고와 이어지는 지하 비상 통로(사각지대)</strong>에는 카메라가 설치되어 있지 않음.
+              </p>
+            </div>
+          </div>
+        `;
+      } else if (type === "mug") {
+        // 커피 머그잔 & 부검 보고서 UI
+        container.innerHTML = `
+          <div class="real-dossier" style="border-left-color:#6b21a8;">
+            <button class="close-x" onclick="closeObj()">✕</button>
+            <div class="dossier-page">
+              <span class="stamp-box" style="border-color:#6b21a8; color:#6b21a8;">FORENSIC LAB // 머그잔 및 부검 소견서</span>
+              <h3 style="font-size:17px; margin-bottom:12px; color:#111827;">☕ 책상 위 에스프레소 잔 & 사인 감식 결과</h3>
+              <p style="margin-bottom:10px;"><strong>1. 사망 추정 시각:</strong> 어젯밤 <strong>23:40 ~ 23:50</strong> 사이</p>
+              <p style="margin-bottom:10px;"><strong>2. 검출 독극물:</strong> 신경독성 근이완제 <strong>'석시닐콜린(Succinylcholine)'</strong></p>
+              <p style="margin-bottom:10px;"><strong>3. 독성학적 특징:</strong> 무색·무취의 액체 형태로, 음료에 희석해 마실 경우 <strong>섭취 후 2~3분 이내에 즉각 전신 호흡마비</strong>를 일으켜 사망에 이르게 함. 일반 군인은 접근할 수 없는 1급 통제 약품.</p>
+              <p style="background:#f3e8ff; padding:10px; border-radius:8px; border-left:4px solid #7e22ce;">
+                <strong>현장 소견:</strong> 커피 머그잔은 아직 미지근한 상태였으며, 잔 바닥에서 치사량의 석시닐콜린이 검출됨. 창문은 내부에서 잠겨 있었음.
+              </p>
+            </div>
+          </div>
+        `;
+      } else if (type === "postit") {
+        // 노란 포스트잇 클로즈업
+        container.innerHTML = `
+          <div class="real-postit">
+            <button class="close-x" onclick="closeObj()">✕</button>
+            <div class="postit-tape"></div>
+            <div style="font-weight:900; font-size:16px; margin-bottom:10px; border-bottom:2px solid rgba(0,0,0,0.15); padding-bottom:6px;">
+              📝 기밀 금고 비밀번호 규칙
+            </div>
+            <p>
+              "금고 잠금 코드는 보안상 매일 변경된다.<br><br>
+              이번 사건의 진실을 꿰뚫은 수사관이라면, <strong>진범이 통제 구역에서 흉기(독극물)를 꺼낸 정확한 시각(24시간제 숫자 4자리, 예: 0915)</strong>을 입력해 우측 벽면의 강철 금고를 열어라."
+            </p>
+          </div>
+        `;
+      } else if (type === "dossier") {
+        // 용의자 4인 심문 서류 바인더 UI
+        container.innerHTML = `
+          <div class="real-dossier">
+            <button class="close-x" onclick="closeObj()">✕</button>
+            <div class="dossier-tabs">
+              <button class="d-tab active" onclick="switchDossierTab(0, this)">세라</button>
+              <button class="d-tab" onclick="switchDossierTab(1, this)">마르코</button>
+              <button class="d-tab" onclick="switchDossierTab(2, this)">엘레나</button>
+              <button class="d-tab" onclick="switchDossierTab(3, this)">빅터</button>
+            </div>
+            <div class="dossier-page" id="dossierContent"></div>
+          </div>
+        `;
+        switchDossierTab(0);
+      } else if (type === "safe") {
+        // 실제 강철 금고 디지털 키패드 UI
+        safeCodeBuffer = "";
+        container.innerHTML = `
+          <div class="real-safe">
+            <button class="close-x" onclick="closeObj()">✕</button>
+            <div style="text-align:center; color:#facc15; font-weight:900; font-size:16px; margin-bottom:12px;">
+              🔐 제7구역 사령실 기밀 금고
+            </div>
+
+            <div style="font-size:12px; color:#94a3b8; margin-bottom:4px;">1. 진범 지목</div>
+            <select id="susSelect" class="safe-select">
+              <option value="">-- 용의자 선택 --</option>
+              <option value="세라">세라 (통신장교)</option>
+              <option value="마르코">마르코 (보급관)</option>
+              <option value="엘레나">엘레나 (의무관)</option>
+              <option value="빅터">빅터 (경비대장)</option>
+            </select>
+
+            <div style="font-size:12px; color:#94a3b8; margin-bottom:4px;">2. 진범의 알리바이를 깬 결정적 증거</div>
+            <select id="evidSelect" class="safe-select">
+              <option value="">-- 증거물 선택 --</option>
+              <option value="창고 전력 로그">지하 창고 전력 차단 로그</option>
+              <option value="약품 냉장고 로그">의무실 약품 냉장고 마스터키 출고 로그</option>
+              <option value="북문 초소 무전">북문 초소 정기 무전 교신 기록</option>
+              <option value="보안 서버 IP 기록">통신실 보안 서버 접속 IP 기록</option>
+            </select>
+
+            <div style="font-size:12px; color:#94a3b8; margin-bottom:4px;">3. 금고 보안 코드 (키패드 4자리 입력)</div>
+            <div class="safe-lcd" id="safeLcdDisplay">----</div>
+
+            <div class="keypad-grid">
+              <button class="key-btn" onclick="pressSafeKey('1')">1</button>
+              <button class="key-btn" onclick="pressSafeKey('2')">2</button>
+              <button class="key-btn" onclick="pressSafeKey('3')">3</button>
+              <button class="key-btn" onclick="pressSafeKey('4')">4</button>
+              <button class="key-btn" onclick="pressSafeKey('5')">5</button>
+              <button class="key-btn" onclick="pressSafeKey('6')">6</button>
+              <button class="key-btn" onclick="pressSafeKey('7')">7</button>
+              <button class="key-btn" onclick="pressSafeKey('8')">8</button>
+              <button class="key-btn" onclick="pressSafeKey('9')">9</button>
+              <button class="key-btn" style="color:#f87171;" onclick="clearSafeKey()">정정</button>
+              <button class="key-btn" onclick="pressSafeKey('0')">0</button>
+              <button class="key-btn" style="background:#eab308; color:#0f172a; border-color:#facc15;" onclick="submitMystery()">해제</button>
+            </div>
+
+            <div id="mysteryFeedback" style="font-size:13px; font-weight:700; text-align:center; min-height:20px;"></div>
+          </div>
+        `;
+      }
+
+      document.getElementById("objOverlay").classList.add("show");
+    };
+
+    window.closeObj = function () {
+      document.getElementById("objOverlay").classList.remove("show");
+    };
+
+    const suspectStatements = [
+      {
+        name: "세라 (통신장교)",
+        role: "2층 중앙 통신실 근무",
+        text: "저는 23:00부터 자정까지 계속 2층 통신실에서 연맹 암호 주파수를 점검하고 있었어요. 23:45에는 보안 서버 백업도 제 홍채 인증으로 직접 실행했는걸요. 지하 사령실 쪽은 내려가지도 않았습니다."
+      },
+      {
+        name: "마르코 (보급관)",
+        role: "지하 1층 물자 창고 담당",
+        text: "전 23:25에 지하 1층 보급 창고로 내려가서 자정까지 혼자 군량미 재고 실사를 했습니다. 요즘 창고 수량이 자꾸 안 맞아서 야근을 했어요. 맹세코 사령실엔 발도 안 들였습니다!"
+      },
+      {
+        name: "엘레나 (의무관)",
+        role: "1층 의무실 당직",
+        text: "어젯밤 23:15에 회진을 마치고 의무실 안쪽 당직실 침대에 누워 바로 잠들었습니다. 다음 날 사이렌이 울릴 때까지 한 번도 깨지 않았어요. 약품 냉장고 마스터키는 항상 제 가운 주머니에 넣고 잡니다."
+      },
+      {
+        name: "빅터 (경비대장)",
+        role: "기지 북문 외곽 순찰",
+        text: "23:10부터 자정까지 북문 외곽 성벽 순찰 중이었습니다. 사령실은 지하 1층 중앙 구역이라 제가 순찰하던 북문과는 정반대 위치입니다."
+      }
+    ];
+
+    window.switchDossierTab = function (idx, btnEl) {
+      if (btnEl) {
+        document.querySelectorAll(".d-tab").forEach(t => t.classList.remove("active"));
+        btnEl.classList.add("active");
+      }
+      const s = suspectStatements[idx];
+      document.getElementById("dossierContent").innerHTML = `
+        <span class="stamp-box">1차 심문 조서 // 용의자 #${idx + 1}</span>
+        <h3 style="font-size:18px; color:#0f172a; margin-bottom:4px;">${s.name}</h3>
+        <div style="font-size:12px; color:#78350f; font-weight:700; margin-bottom:14px;">소속 및 위치: ${s.role}</div>
+        <div style="background:#fff; padding:14px; border-radius:8px; border:1px solid #d6c7ae; color:#1c1917;">
+          "${s.text}"
+        </div>
+      `;
+    };
+
+    function updateSafeLcd() {
+      const lcd = document.getElementById("safeLcdDisplay");
+      if (!lcd) return;
+      lcd.textContent = safeCodeBuffer.padEnd(4, "-");
+    }
+
+    window.pressSafeKey = function (digit) {
+      if (safeCodeBuffer.length >= 4) return;
+      safeCodeBuffer += digit;
+      updateSafeLcd();
+    };
+
+    window.clearSafeKey = function () {
+      safeCodeBuffer = "";
+      updateSafeLcd();
+    };
+
+    // 추리게임 관리자 로그 구독
     onSnapshot(query(collection(db, "mystery_logs"), orderBy("createdAt", "desc"), limit(15)), (snap) => {
       const box = document.getElementById("mysteryAdminLogList");
       const items = [];
@@ -1050,6 +1322,7 @@
       box.innerHTML = items.length ? items.join("") : "추리 기록 대기 중...";
     });
 
+    // 추리게임 명예의 전당 구독
     onSnapshot(query(collection(db, "mystery_winners"), orderBy("solvedAtMs", "asc")), (snap) => {
       const tbody = document.getElementById("mysteryRankingList");
       const rows = [];
@@ -1081,7 +1354,7 @@
     window.submitMystery = async function () {
       if (!currentUser) {
         alert("먼저 우측 상단 [로그인]을 눌러 연맹 태그와 닉네임을 입력해 주세요!");
-        closeSafeModal();
+        closeObj();
         openLoginModal();
         return;
       }
@@ -1091,17 +1364,17 @@
       if (now < cooldownUntil) {
         const left = Math.ceil((cooldownUntil - now) / 1000);
         fb.style.color = "#facc15";
-        fb.textContent = `⏳ 무작위 찍기 방지 대기 중입니다. ${left}초 뒤에 다시 제출해 주세요.`;
+        fb.textContent = `⏳ 보안 잠금 중입니다. ${left}초 뒤에 다시 시도하세요.`;
         return;
       }
 
       const suspect = document.getElementById("susSelect").value;
       const evidence = document.getElementById("evidSelect").value;
-      const code = document.getElementById("codeInput").value.trim();
+      const code = safeCodeBuffer;
 
-      if (!suspect || !evidence || !code) {
+      if (!suspect || !evidence || code.length < 4) {
         fb.style.color = "#f87171";
-        fb.textContent = "진범, 결정적 증거, 금고 코드 4자리를 모두 입력해 주세요!";
+        fb.textContent = "진범, 결정적 증거, 키패드 4자리 숫자를 모두 입력해 주세요!";
         return;
       }
 
@@ -1115,12 +1388,14 @@
 
       if (!isCorrect) {
         cooldownUntil = Date.now() + 30000;
+        safeCodeBuffer = "";
+        updateSafeLcd();
         fb.style.color = "#f87171";
-        fb.textContent = `❌ 금고가 열리지 않습니다! (${attemptCount}회 시도) 현장 단서를 다시 대조해 보세요. (30초 후 재도전 가능)`;
+        fb.textContent = `❌ ERROR: 금고 해제 실패 (${attemptCount}회 시도) — 30초간 잠금`;
         return;
       }
 
-      closeSafeModal();
+      closeObj();
       document.getElementById("mysterySolvedBox").style.display = "block";
       document.getElementById("mysterySolvedUser").textContent = `${currentUser} 탐정님, ${attemptCount}번의 시도 만에 진범 '엘레나'와 트릭을 완벽히 밝혀냈습니다!`;
 
