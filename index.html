@@ -3,21 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>1170 연맹 이벤트 포털</title>
+  <title>1170 연맹 피지컬 3종 올림픽</title>
   <link rel="icon" href="data:," />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
     body { background-color: #0f172a; color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; }
     
-    /* 상단 헤더 & 탭 네비게이션 */
     header {
       background: #1e293b; border-bottom: 1px solid #334155;
-      padding: 12px 20px; display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 20px; display: flex; justify-content: space-between; align-items: center;
       position: sticky; top: 0; z-index: 100;
     }
-    .site-title { font-size: 17px; font-weight: 800; color: #38bdf8; }
+    .site-title { font-size: 18px; font-weight: 800; color: #38bdf8; }
     .login-area { display: flex; align-items: center; gap: 8px; }
-    .user-badge { background: #0284c7; padding: 5px 11px; border-radius: 20px; font-size: 13px; font-weight: 700; }
+    .user-badge { background: #0284c7; padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: 700; }
     .user-badge.admin { background: #dc2626; }
     .btn-login {
       background: #38bdf8; color: #0f172a; border: none; padding: 7px 14px;
@@ -28,21 +27,7 @@
       border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: bold;
     }
 
-    .tab-bar {
-      background: #162032; border-bottom: 1px solid #334155;
-      display: flex; justify-content: center; gap: 8px; padding: 10px 16px;
-    }
-    .tab-btn {
-      flex: 1; max-width: 260px; padding: 11px 14px; border-radius: 10px;
-      border: 1px solid #334155; background: #1e293b; color: #94a3b8;
-      font-size: 14px; font-weight: 800; cursor: pointer; transition: 0.2s;
-    }
-    .tab-btn:hover { color: #fff; border-color: #475569; }
-    .tab-btn.active { background: #0284c7; color: #fff; border-color: #38bdf8; box-shadow: 0 2px 10px rgba(2, 132, 199, 0.35); }
-
     main { flex: 1; padding: 20px 16px; max-width: 820px; margin: 0 auto; width: 100%; }
-    .tab-section { display: none; }
-    .tab-section.active { display: block; }
 
     .card {
       background: #1e293b; border: 1px solid #334155; border-radius: 16px;
@@ -52,19 +37,11 @@
     .card p { color: #cbd5e1; line-height: 1.6; font-size: 14px; }
 
     .btn-primary {
-      background: #0284c7; color: #fff; border: none; padding: 13px 22px;
-      border-radius: 12px; font-size: 15px; font-weight: 800; cursor: pointer; transition: 0.15s;
+      background: #0284c7; color: #fff; border: none; padding: 14px 24px;
+      border-radius: 12px; font-size: 16px; font-weight: 800; cursor: pointer; transition: 0.15s; width: 100%;
     }
     .btn-primary:hover { background: #0369a1; }
     .btn-primary:active { transform: scale(0.98); }
-
-    /* 공통 랭킹 테이블 */
-    .rank-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
-    .rank-table th, .rank-table td { padding: 10px 6px; text-align: center; border-bottom: 1px solid #334155; }
-    .rank-table th { color: #94a3b8; font-weight: 600; background: #0f172a; }
-    .rank-1 { color: #facc15; font-weight: 900; }
-    .rank-2 { color: #e2e8f0; font-weight: 800; }
-    .rank-3 { color: #fb923c; font-weight: 800; }
 
     /* TEST 관리자 패널 */
     .admin-panel {
@@ -77,45 +54,10 @@
       background: #064e3b; color: #6ee7b7; border: 1px solid #10b981;
       padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 700;
     }
-    .monitor-table-wrap { overflow-x: auto; margin-bottom: 12px; }
-    .monitor-table { width: 100%; border-collapse: collapse; font-size: 11px; min-width: 620px; }
-    .monitor-table th, .monitor-table td { padding: 6px 4px; border: 1px solid #334155; text-align: center; }
-    .monitor-table th { background: #0f172a; color: #cbd5e1; }
-    .status-solving { color: #facc15; font-weight: 700; }
-    .status-done { color: #4ade80; font-weight: 700; }
-    .step-done { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; }
-    .log-list { font-size: 12px; color: #cbd5e1; max-height: 140px; overflow-y: auto; background: #0f172a; padding: 10px; border-radius: 8px; }
+    .log-list { font-size: 12px; color: #cbd5e1; max-height: 160px; overflow-y: auto; background: #0f172a; padding: 10px; border-radius: 8px; }
     .log-item { padding: 4px 0; border-bottom: 1px solid #1e293b; }
 
-    /* ================= 탭 1: 퀴즈 스타일 ================= */
-    .quiz-progress {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 12px; font-size: 14px; color: #94a3b8; font-weight: 600;
-    }
-    .progress-bar-bg { width: 100%; height: 8px; background: #0f172a; border-radius: 99px; overflow: hidden; margin-bottom: 18px; }
-    .progress-bar-fill { height: 100%; background: linear-gradient(90deg, #38bdf8, #818cf8); width: 0%; transition: width 0.3s ease; }
-    .q-badge {
-      display: inline-block; background: #334155; color: #38bdf8;
-      padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; margin-bottom: 12px;
-    }
-    .q-text { font-size: 17px; font-weight: 700; color: #f8fafc; line-height: 1.65; margin-bottom: 16px; }
-    .q-image {
-      max-width: 100%; max-height: 360px; border-radius: 10px; border: 1px solid #475569;
-      display: block; margin: 0 auto 18px auto; background: #0f172a;
-    }
-    .answer-row { display: flex; gap: 10px; margin-top: 10px; }
-    .answer-input {
-      flex: 1; padding: 12px 14px; border-radius: 10px; border: 1px solid #475569;
-      background: #0f172a; color: #fff; font-size: 16px; outline: none;
-    }
-    .answer-input:focus { border-color: #38bdf8; }
-    .feedback-msg { margin-top: 12px; font-size: 14px; font-weight: 700; min-height: 20px; }
-    .feedback-error { color: #f87171; }
-    .finish-box { text-align: center; padding: 24px 12px; }
-    .finish-box h3 { font-size: 25px; color: #facc15; margin-bottom: 10px; }
-    .finish-time { font-size: 17px; color: #38bdf8; font-weight: 700; margin-top: 10px; }
-
-    /* ================= 탭 2: 피지컬 올림픽 스타일 ================= */
+    /* 게임 영역 */
     .no-select { user-select: none; -webkit-user-select: none; }
     .round-steps { display: flex; gap: 8px; margin-bottom: 18px; }
     .step-pill {
@@ -124,39 +66,44 @@
     }
     .step-pill.active { border-color: #38bdf8; color: #38bdf8; background: rgba(56, 189, 248, 0.1); }
     .step-pill.done { border-color: #10b981; color: #4ade80; background: rgba(16, 185, 129, 0.1); }
+
     .stage-title { font-size: 19px; font-weight: 800; color: #facc15; margin-bottom: 6px; text-align: center; }
     .stage-desc { font-size: 14px; color: #94a3b8; text-align: center; margin-bottom: 18px; }
 
+    /* Round 1: 순발력 */
     .reaction-pad {
-      height: 230px; border-radius: 16px; display: flex; flex-direction: column;
+      height: 240px; border-radius: 16px; display: flex; flex-direction: column;
       justify-content: center; align-items: center; text-align: center; padding: 20px;
       cursor: pointer; font-weight: 800; transition: background-color 0.1s;
     }
     .pad-wait { background: #dc2626; color: #fff; }
     .pad-go { background: #16a34a; color: #fff; }
     .pad-idle { background: #0f172a; border: 2px dashed #475569; color: #38bdf8; }
-    .pad-main-text { font-size: 25px; margin-bottom: 6px; }
+    .pad-main-text { font-size: 26px; margin-bottom: 6px; }
     .pad-sub-text { font-size: 14px; opacity: 0.9; font-weight: 600; }
 
+    /* Round 2: 블라인드 7.77초 */
     .clock-box {
       background: #0f172a; border: 2px solid #334155; border-radius: 16px;
-      padding: 34px 20px; text-align: center; margin-bottom: 16px;
+      padding: 36px 20px; text-align: center; margin-bottom: 16px;
     }
-    .clock-display { font-size: 46px; font-weight: 900; font-variant-numeric: tabular-nums; color: #38bdf8; letter-spacing: 2px; }
+    .clock-display { font-size: 48px; font-weight: 900; font-variant-numeric: tabular-nums; color: #38bdf8; letter-spacing: 2px; }
     .clock-hint { font-size: 13px; color: #facc15; margin-top: 8px; font-weight: 700; min-height: 20px; }
 
+    /* Round 3: 10초 광클 */
     .clicker-area { text-align: center; }
     .clicker-stats { display: flex; justify-content: space-around; background: #0f172a; padding: 14px; border-radius: 12px; margin-bottom: 16px; }
     .stat-num { font-size: 28px; font-weight: 900; color: #38bdf8; }
     .stat-label { font-size: 12px; color: #94a3b8; }
     .tap-btn {
-      width: 185px; height: 185px; border-radius: 50%; border: 6px solid #f59e0b;
+      width: 190px; height: 190px; border-radius: 50%; border: 6px solid #f59e0b;
       background: radial-gradient(circle, #fbbf24, #d97706); color: #0f172a;
       font-size: 24px; font-weight: 900; cursor: pointer; box-shadow: 0 10px 25px rgba(245, 158, 11, 0.35);
       touch-action: manipulation;
     }
     .tap-btn:active { transform: scale(0.93); }
 
+    /* 결과 & 요약 */
     .result-banner {
       background: #0f172a; border: 1px solid #38bdf8; border-radius: 12px;
       padding: 16px; text-align: center; margin-top: 16px;
@@ -167,6 +114,14 @@
     .summary-item .s-title { font-size: 12px; color: #94a3b8; }
     .summary-item .s-val { font-size: 16px; font-weight: 800; color: #fff; margin: 4px 0; }
     .summary-item .s-pts { font-size: 13px; font-weight: 700; color: #4ade80; }
+
+    /* 랭킹 테이블 */
+    .rank-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+    .rank-table th, .rank-table td { padding: 10px 6px; text-align: center; border-bottom: 1px solid #334155; }
+    .rank-table th { color: #94a3b8; font-weight: 600; background: #0f172a; }
+    .rank-1 { color: #facc15; font-weight: 900; }
+    .rank-2 { color: #e2e8f0; font-weight: 800; }
+    .rank-3 { color: #fb923c; font-weight: 800; }
 
     /* 로그인 모달 */
     .modal-backdrop {
@@ -187,246 +142,151 @@
 <body>
 
   <header>
-    <div class="site-title">🏆 1170 연맹 이벤트</div>
+    <div class="site-title">🏅 1170 피지컬 3종 올림픽</div>
     <div class="login-area" id="loginArea">
       <button class="btn-login" onclick="openLoginModal()">로그인</button>
     </div>
   </header>
 
-  <!-- 상단 탭 메뉴 -->
-  <nav class="tab-bar">
-    <button class="tab-btn active" id="tabBtn-quiz" onclick="switchMainTab('quiz')">🎁 추리 & 넌센스 퀴즈</button>
-    <button class="tab-btn" id="tabBtn-olympics" onclick="switchMainTab('olympics')">🏅 피지컬 3종 올림픽</button>
-  </nav>
-
   <main>
-    <!-- TEST 관리자 전용 통합 실시간 모니터링 패널 -->
+    <!-- TEST 관리자 전용 실시간 모니터링 패널 -->
     <div id="adminMonitorPanel" class="admin-panel" style="display:none;">
-      <div class="admin-title">🛡️ [TEST 관리자 전용] 실시간 접속자 & 이벤트 현황판</div>
-      
-      <div style="font-size:12px; color:#94a3b8; margin-bottom:6px;">🟢 현재 사이트 온라인 접속자 (<span id="onlineCount">0</span>명)</div>
+      <div class="admin-title">🛡️ [TEST 관리자 전용] 실시간 접속자 & 플레이 로그</div>
+      <div style="font-size:12px; color:#94a3b8; margin-bottom:6px;">🟢 현재 온라인 접속자 (<span id="onlineCount">0</span>명)</div>
       <div class="online-chips" id="onlineUsersList"></div>
-
-      <div style="font-size:12px; color:#94a3b8; margin-bottom:6px;">⏱️ [탭1: 퀴즈] 실시간 문제 진행 현황</div>
-      <div class="monitor-table-wrap">
-        <table class="monitor-table">
-          <thead>
-            <tr>
-              <th>닉네임</th>
-              <th>상태</th>
-              <th>시작</th>
-              <th>Q1</th>
-              <th>Q2</th>
-              <th>Q3</th>
-              <th>Q4</th>
-              <th>Q5</th>
-              <th>Q6</th>
-              <th>Q7</th>
-              <th>Q8</th>
-              <th>Q9</th>
-              <th>Q10</th>
-            </tr>
-          </thead>
-          <tbody id="liveProgressBody">
-            <tr><td colspan="13" style="color:#64748b;">퀴즈 진행 기록 없음</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div style="font-size:12px; color:#94a3b8; margin-bottom:6px;">🏅 [탭2: 피지컬 올림픽] 최근 도전 로그 (TEST 포함 전체)</div>
-      <div class="log-list" id="adminLogList">올림픽 도전 기록 대기 중...</div>
+      <div style="font-size:12px; color:#94a3b8; margin-bottom:6px;">📋 최근 도전 기록 (TEST 포함 전체)</div>
+      <div class="log-list" id="adminLogList">도전 기록 대기 중...</div>
     </div>
 
-    <!-- ========================================================== -->
-    <!-- 탭 1: 추리 & 넌센스 퀴즈                                      -->
-    <!-- ========================================================== -->
-    <section id="sec-quiz" class="tab-section active">
-      <div class="card" id="quizIntroCard">
-        <h2>🎁 1170 연맹 추리 & 넌센스 퀴즈 (총 10문제)</h2>
-        <p>
-          총 10문제를 모두 맞히는 <strong>선착순</strong>으로 랭킹이 기록됩니다.<br>
-          우측 상단 <strong>[로그인]</strong>에서 본인 연맹 태그와 인게임 닉네임을 입력 후 시작해 주세요!
+    <!-- 게임 진행 카드 -->
+    <div class="card no-select">
+      <div class="round-steps">
+        <div class="step-pill" id="pill-1">1R 순발력</div>
+        <div class="step-pill" id="pill-2">2R 7.77초</div>
+        <div class="step-pill" id="pill-3">3R 10초광클</div>
+      </div>
+
+      <!-- 0. 시작 안내 -->
+      <div id="stage-intro">
+        <h2>🔥 30초 만에 끝나는 피지컬 3종 대결!</h2>
+        <p style="margin-bottom:14px;">
+          3가지 미니게임을 연속으로 플레이해 <strong>합산 총점(최대 3,000점)</strong>으로 순위를 가립니다.<br>
+          여러 번 도전 가능하며, <strong>본인의 최고 신기록</strong>만 랭킹에 자동 등록됩니다!
         </p>
-        <div style="margin-top:18px;">
-          <button class="btn-primary" onclick="startQuiz()">🚀 퀴즈 시작하기</button>
+        <div style="background:#0f172a; padding:14px; border-radius:12px; font-size:13px; color:#cbd5e1; margin-bottom:18px; line-height:1.7;">
+          ⚡ <strong>1라운드 (순발력):</strong> 초록색 화면이 뜨자마자 터치 (최대 1,000점)<br>
+          ⏱️ <strong>2라운드 (7.77초):</strong> 가려진 시계를 보고 7.77초에 정지 (최대 1,000점)<br>
+          👆 <strong>3라운드 (10초 광클):</strong> 10초 동안 황금버튼 연타 (최대 1,000점)
+        </div>
+        <button class="btn-primary" onclick="startOlympics()">🚀 올림픽 도전 시작하기</button>
+      </div>
+
+      <!-- 1. 라운드 1: 반응속도 -->
+      <div id="stage-r1" style="display:none;">
+        <div class="stage-title">⚡ Round 1. 0.01초 순발력 테스트</div>
+        <div class="stage-desc">빨간 화면에서 기다리다가 <strong>초록색</strong>으로 바뀌는 순간 터치하세요!</div>
+        <div id="reactionPad" class="reaction-pad pad-idle" onmousedown="handleReactionClick()" ontouchstart="event.preventDefault(); handleReactionClick();">
+          <div class="pad-main-text" id="padMainText">여기를 터치하면 시작!</div>
+          <div class="pad-sub-text" id="padSubText">초록색이 되기 전에 누르면 부정출발입니다.</div>
+        </div>
+        <div id="r1ResultBox" class="result-banner" style="display:none;">
+          <div id="r1DetailText" style="font-size:15px;"></div>
+          <div class="score-highlight" id="r1ScoreText"></div>
+          <button class="btn-primary" style="margin-top:10px;" onclick="goToRound2()">다음: Round 2 (7.77초) ▶</button>
         </div>
       </div>
 
-      <div class="card" id="quizPlayCard" style="display:none;">
-        <div class="quiz-progress">
-          <span id="qCounter">문제 1 / 10</span>
-          <span id="elapsedTimer">진행 시간: 00분 00초</span>
+      <!-- 2. 라운드 2: 블라인드 7.77초 -->
+      <div id="stage-r2" style="display:none;">
+        <div class="stage-title">⏱️ Round 2. 블라인드 7.77초를 잡아라!</div>
+        <div class="stage-desc">2.5초 후 숫자가 가려집니다. 감으로 <strong>7.77초</strong>에 맞춰 정지하세요!</div>
+        <div class="clock-box">
+          <div class="clock-display" id="clockDisplay">0.00초</div>
+          <div class="clock-hint" id="clockHint">아래 [시작] 버튼을 누르면 타이머가 출발합니다</div>
         </div>
-        <div class="progress-bar-bg">
-          <div class="progress-bar-fill" id="progressBar"></div>
-        </div>
-
-        <div class="q-badge" id="qTypeBadge">문제</div>
-        <div class="q-text" id="qText"></div>
-        <img id="qImage" class="q-image" src="" alt="문제 이미지" style="display:none;" />
-
-        <div class="answer-row">
-          <input type="text" id="answerInput" class="answer-input" placeholder="정답을 입력하세요" onkeydown="if(event.key==='Enter') submitAnswer()" />
-          <button class="btn-primary" onclick="submitAnswer()">제출</button>
-        </div>
-        <div id="feedbackMsg" class="feedback-msg"></div>
-      </div>
-
-      <div class="card" id="quizFinishCard" style="display:none;">
-        <div class="finish-box">
-          <h3>🎉 수고하셨습니다!! :)</h3>
-          <p id="finishUserText" style="font-size:16px; color:#e2e8f0;"></p>
-          <div class="finish-time" id="finishTimeText"></div>
-          <p style="font-size:13px; color:#94a3b8; margin-top:10px;">아래 실시간 랭킹에서 본인의 등수를 확인하세요!</p>
+        <button id="clockActionBtn" class="btn-primary" onclick="handleClockBtn()">⏱️ 타이머 시작</button>
+        <div id="r2ResultBox" class="result-banner" style="display:none;">
+          <div id="r2DetailText" style="font-size:15px;"></div>
+          <div class="score-highlight" id="r2ScoreText"></div>
+          <button class="btn-primary" style="margin-top:10px;" onclick="goToRound3()">다음: Round 3 (10초 광클) ▶</button>
         </div>
       </div>
 
-      <div class="card">
-        <h2>🏆 퀴즈 실시간 완주 랭킹 (선착순 집계)</h2>
-        <p style="font-size:13px; color:#94a3b8;">10문제를 모두 통과한 순서대로 실시간 반영됩니다.</p>
+      <!-- 3. 라운드 3: 10초 광클 -->
+      <div id="stage-r3" style="display:none;">
+        <div class="stage-title">👆 Round 3. 10초 광클 챌린지</div>
+        <div class="stage-desc">첫 터치와 동시에 10초 카운트가 시작됩니다. 최대한 빠르게 연타하세요!</div>
+        <div class="clicker-area">
+          <div class="clicker-stats">
+            <div>
+              <div class="stat-num" id="clickTimeLeft">10.0초</div>
+              <div class="stat-label">남은 시간</div>
+            </div>
+            <div>
+              <div class="stat-num" id="clickCountDisplay">0회</div>
+              <div class="stat-label">현재 터치 수</div>
+            </div>
+          </div>
+          <button id="tapBtn" class="tap-btn" onmousedown="handleTapClick()" ontouchstart="event.preventDefault(); handleTapClick();">연타!<br>TAP!</button>
+        </div>
+        <div id="r3ResultBox" class="result-banner" style="display:none;">
+          <div id="r3DetailText" style="font-size:15px;"></div>
+          <div class="score-highlight" id="r3ScoreText"></div>
+          <button class="btn-primary" style="margin-top:10px;" onclick="finishOlympics()">🏆 최종 합산 결과 보기</button>
+        </div>
+      </div>
+
+      <!-- 4. 최종 결과 화면 -->
+      <div id="stage-finish" style="display:none; text-align:center;">
+        <h2 style="font-size:24px; color:#facc15;">🎉 수고하셨습니다!! :)</h2>
+        <p id="finalUserTitle" style="margin-top:6px; font-size:15px;"></p>
+        <div class="score-highlight" style="font-size:34px; margin:14px 0;" id="finalTotalScore">0점</div>
+        <div id="recordBadge" style="font-size:13px; color:#4ade80; font-weight:700; margin-bottom:10px;"></div>
+
+        <div class="summary-grid">
+          <div class="summary-item">
+            <div class="s-title">1R 순발력</div>
+            <div class="s-val" id="sumR1Val">-</div>
+            <div class="s-pts" id="sumR1Pts">0점</div>
+          </div>
+          <div class="summary-item">
+            <div class="s-title">2R 7.77초</div>
+            <div class="s-val" id="sumR2Val">-</div>
+            <div class="s-pts" id="sumR2Pts">0점</div>
+          </div>
+          <div class="summary-item">
+            <div class="s-title">3R 10초광클</div>
+            <div class="s-val" id="sumR3Val">-</div>
+            <div class="s-pts" id="sumR3Pts">0점</div>
+          </div>
+        </div>
+
+        <button class="btn-primary" onclick="startOlympics()">🔄 기록 경신 재도전하기</button>
+      </div>
+    </div>
+
+    <!-- 실시간 랭킹 카드 -->
+    <div class="card">
+      <h2>🏆 실시간 명예의 전당 (최고점순)</h2>
+      <p style="font-size:13px; color:#94a3b8;">3개 라운드 합산 최고 기록 기준으로 실시간 순위가 반영됩니다.</p>
+      <div style="overflow-x:auto;">
         <table class="rank-table">
           <thead>
             <tr>
-              <th style="width:15%;">등수</th>
-              <th style="width:35%;">닉네임</th>
-              <th style="width:25%;">총 소요 시간</th>
-              <th style="width:25%;">완료 시각</th>
+              <th>등수</th>
+              <th>닉네임</th>
+              <th>총점</th>
+              <th>1R 순발력</th>
+              <th>2R 7.77초</th>
+              <th>3R 광클</th>
             </tr>
           </thead>
-          <tbody id="quizRankingList">
-            <tr><td colspan="4" style="color:#64748b;">아직 완주자가 없습니다. 첫 번째 주인공이 되어보세요!</td></tr>
+          <tbody id="olympicsRankingList">
+            <tr><td colspan="6" style="color:#64748b;">아직 도전자가 없습니다. 첫 1등에 도전하세요!</td></tr>
           </tbody>
         </table>
       </div>
-    </section>
-
-    <!-- ========================================================== -->
-    <!-- 탭 2: 피지컬 3종 올림픽                                       -->
-    <!-- ========================================================== -->
-    <section id="sec-olympics" class="tab-section no-select">
-      <div class="card">
-        <div class="round-steps">
-          <div class="step-pill" id="pill-1">1R 순발력</div>
-          <div class="step-pill" id="pill-2">2R 7.77초</div>
-          <div class="step-pill" id="pill-3">3R 10초광클</div>
-        </div>
-
-        <div id="stage-intro">
-          <h2>🔥 30초 만에 끝나는 피지컬 3종 대결!</h2>
-          <p style="margin-bottom:14px;">
-            3가지 미니게임을 연속으로 플레이해 <strong>합산 총점(최대 3,000점)</strong>으로 순위를 가립니다.<br>
-            여러 번 도전 가능하며, <strong>본인의 최고 신기록</strong>만 랭킹에 자동 등록됩니다!
-          </p>
-          <div style="background:#0f172a; padding:14px; border-radius:12px; font-size:13px; color:#cbd5e1; margin-bottom:18px; line-height:1.7;">
-            ⚡ <strong>1라운드 (순발력):</strong> 초록색 화면이 뜨자마자 터치 (최대 1,000점)<br>
-            ⏱️ <strong>2라운드 (7.77초):</strong> 가려진 시계를 보고 7.77초에 정지 (최대 1,000점)<br>
-            👆 <strong>3라운드 (10초 광클):</strong> 10초 동안 황금버튼 연타 (최대 1,000점)
-          </div>
-          <button class="btn-primary" style="width:100%;" onclick="startOlympics()">🚀 올림픽 도전 시작하기</button>
-        </div>
-
-        <div id="stage-r1" style="display:none;">
-          <div class="stage-title">⚡ Round 1. 0.01초 순발력 테스트</div>
-          <div class="stage-desc">빨간 화면에서 기다리다가 <strong>초록색</strong>으로 바뀌는 순간 터치하세요!</div>
-          <div id="reactionPad" class="reaction-pad pad-idle" onmousedown="handleReactionClick()" ontouchstart="event.preventDefault(); handleReactionClick();">
-            <div class="pad-main-text" id="padMainText">여기를 터치하면 시작!</div>
-            <div class="pad-sub-text" id="padSubText">초록색이 되기 전에 누르면 부정출발입니다.</div>
-          </div>
-          <div id="r1ResultBox" class="result-banner" style="display:none;">
-            <div id="r1DetailText" style="font-size:15px;"></div>
-            <div class="score-highlight" id="r1ScoreText"></div>
-            <button class="btn-primary" style="margin-top:10px; width:100%;" onclick="goToRound2()">다음: Round 2 (7.77초) ▶</button>
-          </div>
-        </div>
-
-        <div id="stage-r2" style="display:none;">
-          <div class="stage-title">⏱️ Round 2. 블라인드 7.77초를 잡아라!</div>
-          <div class="stage-desc">2.5초 후 숫자가 가려집니다. 감으로 <strong>7.77초</strong>에 맞춰 정지하세요!</div>
-          <div class="clock-box">
-            <div class="clock-display" id="clockDisplay">0.00초</div>
-            <div class="clock-hint" id="clockHint">아래 [시작] 버튼을 누르면 타이머가 출발합니다</div>
-          </div>
-          <button id="clockActionBtn" class="btn-primary" style="width:100%;" onclick="handleClockBtn()">⏱️ 타이머 시작</button>
-          <div id="r2ResultBox" class="result-banner" style="display:none;">
-            <div id="r2DetailText" style="font-size:15px;"></div>
-            <div class="score-highlight" id="r2ScoreText"></div>
-            <button class="btn-primary" style="margin-top:10px; width:100%;" onclick="goToRound3()">다음: Round 3 (10초 광클) ▶</button>
-          </div>
-        </div>
-
-        <div id="stage-r3" style="display:none;">
-          <div class="stage-title">👆 Round 3. 10초 광클 챌린지</div>
-          <div class="stage-desc">첫 터치와 동시에 10초 카운트가 시작됩니다. 최대한 빠르게 연타하세요!</div>
-          <div class="clicker-area">
-            <div class="clicker-stats">
-              <div>
-                <div class="stat-num" id="clickTimeLeft">10.0초</div>
-                <div class="stat-label">남은 시간</div>
-              </div>
-              <div>
-                <div class="stat-num" id="clickCountDisplay">0회</div>
-                <div class="stat-label">현재 터치 수</div>
-              </div>
-            </div>
-            <button id="tapBtn" class="tap-btn" onmousedown="handleTapClick()" ontouchstart="event.preventDefault(); handleTapClick();">연타!<br>TAP!</button>
-          </div>
-          <div id="r3ResultBox" class="result-banner" style="display:none;">
-            <div id="r3DetailText" style="font-size:15px;"></div>
-            <div class="score-highlight" id="r3ScoreText"></div>
-            <button class="btn-primary" style="margin-top:10px; width:100%;" onclick="finishOlympics()">🏆 최종 합산 결과 보기</button>
-          </div>
-        </div>
-
-        <div id="stage-finish" style="display:none; text-align:center;">
-          <h2 style="font-size:24px; color:#facc15;">🎉 수고하셨습니다!! :)</h2>
-          <p id="finalUserTitle" style="margin-top:6px; font-size:15px;"></p>
-          <div class="score-highlight" style="font-size:34px; margin:14px 0;" id="finalTotalScore">0점</div>
-          <div id="recordBadge" style="font-size:13px; color:#4ade80; font-weight:700; margin-bottom:10px;"></div>
-
-          <div class="summary-grid">
-            <div class="summary-item">
-              <div class="s-title">1R 순발력</div>
-              <div class="s-val" id="sumR1Val">-</div>
-              <div class="s-pts" id="sumR1Pts">0점</div>
-            </div>
-            <div class="summary-item">
-              <div class="s-title">2R 7.77초</div>
-              <div class="s-val" id="sumR2Val">-</div>
-              <div class="s-pts" id="sumR2Pts">0점</div>
-            </div>
-            <div class="summary-item">
-              <div class="s-title">3R 10초광클</div>
-              <div class="s-val" id="sumR3Val">-</div>
-              <div class="s-pts" id="sumR3Pts">0점</div>
-            </div>
-          </div>
-
-          <button class="btn-primary" style="width:100%;" onclick="startOlympics()">🔄 기록 경신 재도전하기</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>🏆 피지컬 올림픽 명예의 전당 (최고점순)</h2>
-        <p style="font-size:13px; color:#94a3b8;">3개 라운드 합산 최고 기록 기준으로 실시간 순위가 반영됩니다.</p>
-        <div style="overflow-x:auto;">
-          <table class="rank-table">
-            <thead>
-              <tr>
-                <th>등수</th>
-                <th>닉네임</th>
-                <th>총점</th>
-                <th>1R 순발력</th>
-                <th>2R 7.77초</th>
-                <th>3R 광클</th>
-              </tr>
-            </thead>
-            <tbody id="olympicsRankingList">
-              <tr><td colspan="6" style="color:#64748b;">아직 도전자가 없습니다. 첫 1등에 도전하세요!</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
+    </div>
   </main>
 
   <!-- 로그인 모달 -->
@@ -437,7 +297,7 @@
       <input type="text" id="nicknameInput" placeholder="닉네임 입력" onkeydown="if(event.key==='Enter') confirmLogin()" />
       <div style="display:flex; gap:8px; justify-content:flex-end;">
         <button class="btn-sub" onclick="closeLoginModal()">취소</button>
-        <button class="btn-primary" style="padding:10px 18px;" onclick="confirmLogin()">확인</button>
+        <button class="btn-primary" style="width:auto; padding:10px 18px;" onclick="confirmLogin()">확인</button>
       </div>
     </div>
   </div>
@@ -445,17 +305,16 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
-      getFirestore, doc, setDoc, getDoc, updateDoc, addDoc, onSnapshot, collection, query, orderBy, limit
+      getFirestore, doc, setDoc, getDoc, addDoc, onSnapshot, collection, query, orderBy, limit
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // ⚠️ 기존에 사용하시던 Firebase 설정값으로 교체해 주세요!
     const firebaseConfig = {
-      apiKey: "YOUR_API_KEY",
-      authDomain: "YOUR_PROJECT.firebaseapp.com",
-      projectId: "YOUR_PROJECT_ID",
-      storageBucket: "YOUR_PROJECT.appspot.com",
-      messagingSenderId: "YOUR_SENDER_ID",
-      appId: "YOUR_APP_ID"
+      apiKey: "AIzaSyDolnJtXYyo6dOPUvnDzQRLKp1ktaeKKmc",
+      authDomain: "tto-7f991.firebaseapp.com",
+      projectId: "tto-7f991",
+      storageBucket: "tto-7f991.firebasestorage.app",
+      messagingSenderId: "342488950002",
+      appId: "1:342488950002:web:d20e2e2302371190e09c6b"
     };
 
     const app = initializeApp(firebaseConfig);
@@ -464,6 +323,8 @@
     let currentUser = localStorage.getItem("alliance_user") || "";
     let sessionId = localStorage.getItem("alliance_sid") || ("sid_" + Math.random().toString(36).substring(2, 10));
     localStorage.setItem("alliance_sid", sessionId);
+
+    let scores = { r1Pts: 0, r1Text: "", r2Pts: 0, r2Text: "", r3Pts: 0, r3Text: "" };
 
     function isTestUser(name) {
       return (name || "").trim().toUpperCase() === "TEST";
@@ -475,25 +336,6 @@
       const s = String(dateObj.getSeconds()).padStart(2, "0");
       return `${h}:${m}:${s}`;
     }
-
-    function formatDuration(ms) {
-      const totalSec = Math.max(0, Math.floor(ms / 1000));
-      const min = String(Math.floor(totalSec / 60)).padStart(2, "0");
-      const sec = String(totalSec % 60).padStart(2, "0");
-      return `${min}분 ${sec}초`;
-    }
-
-    function normalizeText(str) {
-      return (str || "").replace(/\s+/g, "").toUpperCase();
-    }
-
-    // 상단 탭 전환
-    window.switchMainTab = function (tabName) {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      document.querySelectorAll(".tab-section").forEach(s => s.classList.remove("active"));
-      document.getElementById(`tabBtn-${tabName}`).classList.add("active");
-      document.getElementById(`sec-${tabName}`).classList.add("active");
-    };
 
     function updateUserUI() {
       const loginArea = document.getElementById("loginArea");
@@ -511,197 +353,38 @@
       adminPanel.style.display = isTestUser(currentUser) ? "block" : "none";
     }
 
-    // 실시간 온라인 접속자 하트비트
-    async function sendPresenceHeartbeat() {
+    async function sendPresence() {
       try {
         const displayName = currentUser || `비로그인(${sessionId.slice(-4)})`;
-        await setDoc(doc(db, "quiz_presence", sessionId), {
+        await setDoc(doc(db, "olympics_presence", sessionId), {
           nickname: displayName,
-          isTest: isTestUser(currentUser),
           lastActive: Date.now()
         }, { merge: true });
       } catch (e) {}
     }
-    setInterval(sendPresenceHeartbeat, 10000);
-    sendPresenceHeartbeat();
+    setInterval(sendPresence, 8000);
+    sendPresence();
 
-    onSnapshot(collection(db, "quiz_presence"), (snapshot) => {
+    onSnapshot(collection(db, "olympics_presence"), (snap) => {
       const now = Date.now();
-      const activeUsers = [];
-      snapshot.forEach((docSnap) => {
-        const data = docSnap.data();
-        if (now - (data.lastActive || 0) <= 35000) {
-          activeUsers.push(data.nickname);
-        }
+      const list = [];
+      snap.forEach(d => {
+        if (now - (d.data().lastActive || 0) <= 35000) list.push(d.data().nickname);
       });
-      document.getElementById("onlineCount").textContent = activeUsers.length;
-      document.getElementById("onlineUsersList").innerHTML = activeUsers.length
-        ? activeUsers.map(u => `<span class="online-chip">● ${u}</span>`).join("")
-        : `<span style="font-size:12px; color:#64748b;">현재 접속자 없음</span>`;
+      document.getElementById("onlineCount").textContent = list.length;
+      document.getElementById("onlineUsersList").innerHTML = list.length
+        ? list.map(u => `<span class="online-chip">● ${u}</span>`).join("")
+        : `<span style="font-size:12px; color:#64748b;">접속자 없음</span>`;
     });
 
-    /* ========================================================== */
-    /* 탭 1: 퀴즈 로직                                             */
-    /* ========================================================== */
-    const quizData = [
-      { qNum: 1, type: "암호 추리", question: "해커가 남긴 암호 메모입니다. ?에 들어갈 영어 알파벳 대문자 한 글자는 무엇일까요?<br><br><strong style='color:#38bdf8; font-size:20px;'>[ J - F - M - A - M - J - J - A - S - O - N - ? ]</strong>", image: null, answers: ["D"] },
-      { qNum: 2, type: "규칙 추리", question: "다음 등식이 성립할 때, ?에 들어갈 숫자는 무엇일까요?<br><br>9 + 5 = 2<br>10 + 6 = 4<br>8 + 7 = 3<br>11 + 8 = ?", image: null, answers: ["7"] },
-      { qNum: 3, type: "애너그램", question: "다음 알파벳을 모두 사용하여 한 단어를 만드세요. (알파벳은 모두 사용해야 합니다.)", image: "Q3.png", answers: ["ONEWORD", "ONE WORD"] },
-      { qNum: 4, type: "수리 추리", question: "야구방망이와 야구공을 합쳐서 1,100원입니다.<br>방망이가 공보다 1,000원 더 비싸다면, 공은 얼마일까요?", image: null, answers: ["50원", "50"] },
-      { qNum: 5, type: "넌센스", question: "오른손으로는 잡을 수 있지만, 왼손으로는 절대 잡을 수 없는 것은 무엇일까요?", image: null, answers: ["왼손", "왼쪽팔꿈치", "왼팔", "왼쪽손", "왼쪽손목", "왼쪽팔"] },
-      { qNum: 6, type: "시각 암호", question: "카드 B를 상하로 뒤집어 카드 A에 겹쳤을 때, 나오는 4자리 숫자는?", image: "Q6.png", answers: ["4827"] },
-      { qNum: 7, type: "발상의 전환", question: "물음표에 들어갈 수를 구하세요.", image: "Q7.png", answers: ["87"] },
-      { qNum: 8, type: "넌센스", question: "방 안에 켜져 있는 양초 7개가 있었습니다.<br>창문을 열었더니 바람에 2개가 꺼졌고, 10분 뒤 1개가 더 꺼졌습니다.<br>그 뒤로 아무도 건드리지 않았다면, 다음 날 아침 이 방에 남아있는 양초는 몇 개일까요?", image: null, answers: ["3개", "3"] },
-      { qNum: 9, type: "넌센스", question: "1년 12달 중에서 '28일'이 있는 달은 모두 몇 달일까요?", image: null, answers: ["12", "12달", "12개월", "모두", "전부"] },
-      { qNum: 10, type: "연상 추리", question: "다음 예시를 보고 사물의 이름을 맞추세요.<br><br>- 평생 단 한 번도 쓰지 않고 끝나는 경우가 가장 좋습니다.<br>- 평소에는 얼굴을 드러내지 않고 숨어 있다가, 위기가 터지는 0.03초 만에 모습을 드러냅니다.<br>- 누군가를 살리기 위해 스스로 터져야 합니다.", image: null, answers: ["에어백"] }
-    ];
-
-    let currentIdx = 0;
-    let quizStartTime = null;
-    let timerInterval = null;
-
-    onSnapshot(query(collection(db, "quiz_live_progress"), orderBy("startedAtMs", "asc")), (snapshot) => {
-      const tbody = document.getElementById("liveProgressBody");
-      const rows = [];
-      snapshot.forEach((docSnap) => {
-        const d = docSnap.data();
-        const steps = d.steps || {};
-        let stepCells = "";
-        for (let i = 1; i <= 10; i++) {
-          const t = steps[`q${i}`];
-          if (t) stepCells += `<td class="step-done">${t}</td>`;
-          else if (!d.completed && d.currentQ === i) stepCells += `<td class="status-solving">풀이중</td>`;
-          else stepCells += `<td style="color:#475569;">-</td>`;
-        }
-        const statusHtml = d.completed
-          ? `<span class="status-done">완주 (${d.durationText || ""})</span>`
-          : `<span class="status-solving">Q${d.currentQ}</span>`;
-        rows.push(`<tr><td style="font-weight:700; color:#fff;">${d.nickname}</td><td>${statusHtml}</td><td>${d.startTimeText || "-"}</td>${stepCells}</tr>`);
-      });
-      tbody.innerHTML = rows.length > 0 ? rows.join("") : `<tr><td colspan="13" style="color:#64748b;">퀴즈 진행 기록 없음</td></tr>`;
-    });
-
-    onSnapshot(query(collection(db, "quiz_winners"), orderBy("finishedAtMs", "asc")), (snapshot) => {
-      const tbody = document.getElementById("quizRankingList");
-      const winners = [];
-      snapshot.forEach((docSnap) => {
-        const d = docSnap.data();
-        if (!isTestUser(d.nickname)) winners.push(d);
-      });
-      if (winners.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="4" style="color:#64748b;">아직 완주자가 없습니다. 첫 번째 주인공이 되어보세요!</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = winners.map((w, idx) => {
-        const rank = idx + 1;
-        const rankClass = rank === 1 ? "rank-1" : rank === 2 ? "rank-2" : rank === 3 ? "rank-3" : "";
-        const medal = rank === 1 ? "🥇 1등" : rank === 2 ? "🥈 2등" : rank === 3 ? "🥉 3등" : `${rank}등`;
-        return `<tr><td class="${rankClass}">${medal}</td><td style="font-weight:700;">${w.nickname}</td><td style="color:#38bdf8; font-weight:700;">${w.durationText}</td><td style="color:#94a3b8;">${w.finishTimeText}</td></tr>`;
-      }).join("");
-    });
-
-    window.startQuiz = function () {
-      if (!currentUser) {
-        alert("먼저 우측 상단 [로그인]을 눌러 연맹 태그와 닉네임을 입력해 주세요!");
-        openLoginModal();
-        return;
-      }
-      currentIdx = 0;
-      quizStartTime = Date.now();
-      const startText = formatTimeHMS(new Date(quizStartTime));
-
-      document.getElementById("quizIntroCard").style.display = "none";
-      document.getElementById("quizFinishCard").style.display = "none";
-      document.getElementById("quizPlayCard").style.display = "block";
-      renderQuestion();
-
-      if (timerInterval) clearInterval(timerInterval);
-      timerInterval = setInterval(() => {
-        document.getElementById("elapsedTimer").textContent = `진행 시간: ${formatDuration(Date.now() - quizStartTime)}`;
-      }, 1000);
-
-      setDoc(doc(db, "quiz_live_progress", currentUser), {
-        nickname: currentUser, currentQ: 1, completed: false, startedAtMs: quizStartTime, startTimeText: startText, steps: {}
-      }).catch(() => {});
-    };
-
-    function renderQuestion() {
-      const q = quizData[currentIdx];
-      document.getElementById("qCounter").textContent = `문제 ${q.qNum} / ${quizData.length}`;
-      document.getElementById("progressBar").style.width = `${((q.qNum - 1) / quizData.length) * 100}%`;
-      document.getElementById("qTypeBadge").textContent = `Q${q.qNum} · ${q.type}`;
-      document.getElementById("qText").innerHTML = q.question;
-
-      const imgEl = document.getElementById("qImage");
-      if (q.image) { imgEl.src = q.image; imgEl.style.display = "block"; }
-      else { imgEl.style.display = "none"; }
-
-      const input = document.getElementById("answerInput");
-      input.value = "";
-      input.focus();
-      document.getElementById("feedbackMsg").textContent = "";
-    }
-
-    window.submitAnswer = function () {
-      const q = quizData[currentIdx];
-      const userVal = normalizeText(document.getElementById("answerInput").value);
-      const feedback = document.getElementById("feedbackMsg");
-
-      if (!userVal) {
-        feedback.className = "feedback-msg feedback-error";
-        feedback.textContent = "정답을 입력해 주세요!";
-        return;
-      }
-      if (!q.answers.some(ans => normalizeText(ans) === userVal)) {
-        feedback.className = "feedback-msg feedback-error";
-        feedback.textContent = "❌ 오답입니다! 다시 한 번 생각해 보세요.";
-        return;
-      }
-
-      const nowMs = Date.now();
-      const passTimeText = formatTimeHMS(new Date(nowMs));
-      const isLast = currentIdx === quizData.length - 1;
-
-      if (!isLast) {
-        currentIdx++;
-        renderQuestion();
-      } else {
-        clearInterval(timerInterval);
-        const totalDurationText = formatDuration(nowMs - quizStartTime);
-        document.getElementById("quizPlayCard").style.display = "none";
-        document.getElementById("quizFinishCard").style.display = "block";
-        document.getElementById("finishUserText").textContent = `${currentUser} 님, 10문제를 모두 맞히셨습니다!`;
-        document.getElementById("finishTimeText").textContent = `⏱️ 총 소요 시간: ${totalDurationText} (완료 시각: ${passTimeText})`;
-      }
-
-      const updatePayload = { [`steps.q${q.qNum}`]: passTimeText, currentQ: isLast ? 10 : q.qNum + 1 };
-      if (isLast) {
-        const durationMs = nowMs - quizStartTime;
-        const durationText = formatDuration(durationMs);
-        updatePayload.completed = true;
-        updatePayload.durationText = durationText;
-        if (!isTestUser(currentUser)) {
-          setDoc(doc(db, "quiz_winners", currentUser), {
-            nickname: currentUser, finishedAtMs: nowMs, finishTimeText: passTimeText, durationMs, durationText
-          }).catch(() => {});
-        }
-      }
-      updateDoc(doc(db, "quiz_live_progress", currentUser), updatePayload).catch(() => {});
-    };
-
-    /* ========================================================== */
-    /* 탭 2: 피지컬 3종 올림픽 로직                                  */
-    /* ========================================================== */
-    let scores = { r1Pts: 0, r1Text: "", r2Pts: 0, r2Text: "", r3Pts: 0, r3Text: "" };
-
-    onSnapshot(query(collection(db, "olympics_logs"), orderBy("createdAt", "desc"), limit(15)), (snap) => {
+    onSnapshot(query(collection(db, "olympics_logs"), orderBy("createdAt", "desc"), limit(20)), (snap) => {
       const box = document.getElementById("adminLogList");
       const items = [];
       snap.forEach(docSnap => {
         const d = docSnap.data();
         items.push(`<div class="log-item">[${d.timeText}] <strong>${d.nickname}</strong> : ${d.totalScore}점 (1R:${d.r1Text} / 2R:${d.r2Text} / 3R:${d.r3Text})</div>`);
       });
-      box.innerHTML = items.length ? items.join("") : "올림픽 도전 기록 대기 중...";
+      box.innerHTML = items.length ? items.join("") : "아직 완료된 플레이 기록이 없습니다.";
     });
 
     onSnapshot(query(collection(db, "olympics_ranking"), orderBy("totalScore", "desc")), (snap) => {
@@ -711,15 +394,26 @@
         const d = docSnap.data();
         if (!isTestUser(d.nickname)) rows.push(d);
       });
+
       if (rows.length === 0) {
         tbody.innerHTML = `<tr><td colspan="6" style="color:#64748b;">아직 도전자가 없습니다. 첫 1등에 도전하세요!</td></tr>`;
         return;
       }
+
       tbody.innerHTML = rows.map((r, i) => {
         const rank = i + 1;
         const cls = rank === 1 ? "rank-1" : rank === 2 ? "rank-2" : rank === 3 ? "rank-3" : "";
         const medal = rank === 1 ? "🥇 1등" : rank === 2 ? "🥈 2등" : rank === 3 ? "🥉 3등" : `${rank}등`;
-        return `<tr><td class="${cls}">${medal}</td><td style="font-weight:700;">${r.nickname}</td><td style="color:#facc15; font-weight:800;">${r.totalScore}점</td><td style="color:#cbd5e1;">${r.r1Text}</td><td style="color:#cbd5e1;">${r.r2Text}</td><td style="color:#cbd5e1;">${r.r3Text}</td></tr>`;
+        return `
+          <tr>
+            <td class="${cls}">${medal}</td>
+            <td style="font-weight:700;">${r.nickname}</td>
+            <td style="color:#facc15; font-weight:800;">${r.totalScore}점</td>
+            <td style="color:#cbd5e1;">${r.r1Text}</td>
+            <td style="color:#cbd5e1;">${r.r2Text}</td>
+            <td style="color:#cbd5e1;">${r.r3Text}</td>
+          </tr>
+        `;
       }).join("");
     });
 
@@ -746,8 +440,9 @@
       showStage("stage-r1", 1);
     };
 
-    // Round 1
+    /* ROUND 1: 반응속도 */
     let r1State = "idle", r1Timer = null, r1GreenTime = 0;
+
     function resetRound1() {
       r1State = "idle";
       if (r1Timer) clearTimeout(r1Timer);
@@ -765,13 +460,14 @@
         pad.className = "reaction-pad pad-wait";
         document.getElementById("padMainText").textContent = "기다리세요...";
         document.getElementById("padSubText").textContent = "초록색으로 바뀌면 즉시 터치!";
+        const delay = 1500 + Math.random() * 2500;
         r1Timer = setTimeout(() => {
           r1State = "ready";
           r1GreenTime = performance.now();
           pad.className = "reaction-pad pad-go";
           document.getElementById("padMainText").textContent = "지금 터치!!";
           document.getElementById("padSubText").textContent = "CLICK NOW!";
-        }, 1500 + Math.random() * 2500);
+        }, delay);
       } else if (r1State === "waiting") {
         clearTimeout(r1Timer);
         r1State = "idle";
@@ -795,8 +491,9 @@
       }
     };
 
-    // Round 2
+    /* ROUND 2: 블라인드 7.77초 */
     let r2State = "idle", r2Start = 0, r2Raf = null;
+
     window.goToRound2 = function () {
       r2State = "idle";
       if (r2Raf) cancelAnimationFrame(r2Raf);
@@ -819,11 +516,13 @@
         r2Start = performance.now();
         btn.textContent = "🛑 7.77초에 정지!";
         hint.textContent = "2.5초가 지나면 숫자가 숨겨집니다...";
+
         function tick() {
           if (r2State !== "running") return;
           const elapsed = (performance.now() - r2Start) / 1000;
-          if (elapsed < 2.5) disp.textContent = `${elapsed.toFixed(2)}초`;
-          else {
+          if (elapsed < 2.5) {
+            disp.textContent = `${elapsed.toFixed(2)}초`;
+          } else {
             disp.textContent = "??.??초";
             hint.textContent = "🙈 블라인드 작동 중! 머릿속으로 세어서 정지하세요!";
           }
@@ -849,8 +548,9 @@
       }
     };
 
-    // Round 3
+    /* ROUND 3: 10초 광클 */
     let r3State = "idle", r3Clicks = 0, r3Start = 0, r3Interval = null;
+
     window.goToRound3 = function () {
       r3State = "idle";
       r3Clicks = 0;
@@ -864,6 +564,7 @@
 
     window.handleTapClick = function () {
       if (r3State === "done") return;
+
       if (r3State === "idle") {
         r3State = "running";
         r3Start = performance.now();
@@ -874,21 +575,25 @@
             clearInterval(r3Interval);
             r3State = "done";
             document.getElementById("tapBtn").style.display = "none";
+
             const pts = Math.min(1000, r3Clicks * 12);
             scores.r3Pts = pts;
             scores.r3Text = `${r3Clicks}회`;
+
             document.getElementById("r3DetailText").textContent = `10초 동안 총 ${r3Clicks}회 연타 성공!`;
             document.getElementById("r3ScoreText").textContent = `+ ${pts}점 획득!`;
             document.getElementById("r3ResultBox").style.display = "block";
           }
         }, 50);
       }
+
       if (r3State === "running") {
         r3Clicks++;
         document.getElementById("clickCountDisplay").textContent = `${r3Clicks}회`;
       }
     };
 
+    /* 최종 완료 & DB 저장 */
     window.finishOlympics = async function () {
       const totalScore = scores.r1Pts + scores.r2Pts + scores.r3Pts;
       showStage("stage-finish", 4);
@@ -903,8 +608,15 @@
       document.getElementById("sumR3Pts").textContent = `${scores.r3Pts}점`;
 
       const timeText = formatTimeHMS(new Date());
+
       addDoc(collection(db, "olympics_logs"), {
-        nickname: currentUser, totalScore, r1Text: scores.r1Text, r2Text: scores.r2Text, r3Text: scores.r3Text, timeText, createdAt: Date.now()
+        nickname: currentUser,
+        totalScore,
+        r1Text: scores.r1Text,
+        r2Text: scores.r2Text,
+        r3Text: scores.r3Text,
+        timeText,
+        createdAt: Date.now()
       }).catch(() => {});
 
       if (isTestUser(currentUser)) {
@@ -917,7 +629,12 @@
         const snap = await getDoc(rankRef);
         if (!snap.exists() || totalScore > (snap.data().totalScore || 0)) {
           await setDoc(rankRef, {
-            nickname: currentUser, totalScore, r1Text: scores.r1Text, r2Text: scores.r2Text, r3Text: scores.r3Text, updatedAt: Date.now()
+            nickname: currentUser,
+            totalScore,
+            r1Text: scores.r1Text,
+            r2Text: scores.r2Text,
+            r3Text: scores.r3Text,
+            updatedAt: Date.now()
           });
           document.getElementById("recordBadge").textContent = "🎊 개인 최고 신기록 달성! 랭킹에 반영되었습니다!";
         } else {
@@ -926,7 +643,6 @@
       } catch (e) {}
     };
 
-    // 모달
     window.openLoginModal = function () {
       document.getElementById("nicknameInput").value = currentUser;
       document.getElementById("loginModal").classList.add("show");
@@ -941,7 +657,7 @@
       currentUser = val;
       localStorage.setItem("alliance_user", currentUser);
       updateUserUI();
-      sendPresenceHeartbeat();
+      sendPresence();
       closeLoginModal();
     };
 
