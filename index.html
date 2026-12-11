@@ -474,7 +474,8 @@
       }).join("");
     });
 
-    window.startQuiz = async function () {
+    // 화면을 먼저 즉시 렌더링하고 DB 기록은 백그라운드로 처리
+    window.startQuiz = function () {
       if (!currentUser) {
         alert("먼저 우측 상단 [로그인]을 눌러 연맹 태그와 닉네임을 입력해 주세요!");
         openLoginModal();
@@ -489,18 +490,8 @@
       document.getElementById("quizFinishCard").style.display = "none";
       document.getElementById("quizPlayCard").style.display = "block";
 
-      try {
-        await setDoc(doc(db, "quiz_live_progress", currentUser), {
-          nickname: currentUser,
-          currentQ: 1,
-          completed: false,
-          startedAtMs: quizStartTime,
-          startTimeText: startText,
-          steps: {}
-        });
-      } catch (e) {
-        console.error(e);
-      }
+      // 문제를 화면에 즉시 표시
+      renderQuestion();
 
       if (timerInterval) clearInterval(timerInterval);
       timerInterval = setInterval(() => {
@@ -508,7 +499,15 @@
         document.getElementById("elapsedTimer").textContent = `진행 시간: ${formatDuration(diff)}`;
       }, 1000);
 
-      renderQuestion();
+      // DB 기록은 비동기로 전송
+      setDoc(doc(db, "quiz_live_progress", currentUser), {
+        nickname: currentUser,
+        currentQ: 1,
+        completed: false,
+        startedAtMs: quizStartTime,
+        startTimeText: startText,
+        steps: {}
+      }).catch(e => console.error(e));
     };
 
     function renderQuestion() {
@@ -532,7 +531,7 @@
       document.getElementById("feedbackMsg").textContent = "";
     }
 
-    window.submitAnswer = async function () {
+    window.submitAnswer = function () {
       const q = quizData[currentIdx];
       const userVal = normalizeText(document.getElementById("answerInput").value);
       const feedback = document.getElementById("feedbackMsg");
@@ -554,34 +553,7 @@
       const passTimeText = formatTimeHMS(new Date(nowMs));
       const isLast = currentIdx === quizData.length - 1;
 
-      try {
-        const updatePayload = {
-          [`steps.q${q.qNum}`]: passTimeText,
-          currentQ: isLast ? 10 : q.qNum + 1
-        };
-
-        if (isLast) {
-          const durationMs = nowMs - quizStartTime;
-          const durationText = formatDuration(durationMs);
-          updatePayload.completed = true;
-          updatePayload.durationText = durationText;
-
-          if (!isTestUser(currentUser)) {
-            await setDoc(doc(db, "quiz_winners", currentUser), {
-              nickname: currentUser,
-              finishedAtMs: nowMs,
-              finishTimeText: passTimeText,
-              durationMs: durationMs,
-              durationText: durationText
-            });
-          }
-        }
-
-        await updateDoc(doc(db, "quiz_live_progress", currentUser), updatePayload);
-      } catch (e) {
-        console.error(e);
-      }
-
+      // 다음 문제 전환 또는 완주 화면을 먼저 즉시 표시
       if (!isLast) {
         currentIdx++;
         renderQuestion();
@@ -593,6 +565,31 @@
         document.getElementById("finishUserText").textContent = `${currentUser} 님, 10문제를 모두 맞히셨습니다!`;
         document.getElementById("finishTimeText").textContent = `⏱️ 총 소요 시간: ${totalDurationText} (완료 시각: ${passTimeText})`;
       }
+
+      // DB 업데이트는 백그라운드 처리
+      const updatePayload = {
+        [`steps.q${q.qNum}`]: passTimeText,
+        currentQ: isLast ? 10 : q.qNum + 1
+      };
+
+      if (isLast) {
+        const durationMs = nowMs - quizStartTime;
+        const durationText = formatDuration(durationMs);
+        updatePayload.completed = true;
+        updatePayload.durationText = durationText;
+
+        if (!isTestUser(currentUser)) {
+          setDoc(doc(db, "quiz_winners", currentUser), {
+            nickname: currentUser,
+            finishedAtMs: nowMs,
+            finishTimeText: passTimeText,
+            durationMs: durationMs,
+            durationText: durationText
+          }).catch(e => console.error(e));
+        }
+      }
+
+      updateDoc(doc(db, "quiz_live_progress", currentUser), updatePayload).catch(e => console.error(e));
     };
 
     window.openLoginModal = function () {
